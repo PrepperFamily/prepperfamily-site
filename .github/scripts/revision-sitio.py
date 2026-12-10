@@ -8,6 +8,8 @@ Revisa, sin salir del repositorio (sin internet):
 2. Que todas las imágenes locales existan.
 3. Que cada página completa tenga título y descripción.
 4. Que cada dirección del mapa del sitio (sitemap.xml) exista.
+5. Que la versión en el otro idioma de cada página (el enlace
+   hreflang del <head>, el que usa el botón de idioma) exista.
 
 No publica nada ni cambia nada: solo avisa si algo falla.
 """
@@ -42,7 +44,10 @@ class Enlaces(HTMLParser):
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         if tag in ("a", "link", "area") and a.get("href"):
-            self.enlaces.append(("href", a["href"]))
+            if tag == "link" and a.get("rel") == "alternate" and a.get("hreflang") in ("en", "es", "x-default"):
+                self.enlaces.append(("alternate", a["href"]))
+            else:
+                self.enlaces.append(("href", a["href"]))
         if tag in ("img", "script", "source", "video", "iframe") and a.get("src"):
             self.enlaces.append(("src", a["src"]))
         if tag in ("img", "source") and a.get("srcset"):
@@ -132,7 +137,10 @@ def revisar_archivo(archivo):
             continue
         n_enlaces += 1
         if not existe(local):
-            problema(archivo, f"{tipo} roto: {url}")
+            if tipo == "alternate":
+                problema(archivo, f"la versión en el otro idioma no existe: {url}")
+            else:
+                problema(archivo, f"{tipo} roto: {url}")
     return es_pagina, n_enlaces
 
 
@@ -187,7 +195,9 @@ def main():
             print(f"  - {p}")
         sys.exit(1)
     print("\nTodo bien: sin enlaces rotos, sin imágenes que falten, "
-          "con título y descripción en cada página, y el mapa del sitio correcto.")
+          "con título y descripción en cada página, con el mapa del "
+          "sitio correcto y con la versión en el otro idioma de cada "
+          "página existiendo.")
 
 
 if __name__ == "__main__":

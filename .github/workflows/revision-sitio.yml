@@ -6,6 +6,8 @@
 #   - que todas las imágenes locales existan
 #   - que cada página tenga título y descripción
 #   - que cada dirección del mapa del sitio (sitemap.xml) exista
+#   - que la versión en el otro idioma de cada página exista
+#     (el enlace hreflang que usa el botón de idioma)
 #
 # No publica nada ni cambia nada: solo avisa si algo falla.
 # La lógica vive en .github/scripts/revision-sitio.py

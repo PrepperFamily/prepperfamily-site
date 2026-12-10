@@ -1,9 +1,9 @@
-// PrepperFamily.org — Service Worker v37 (PWA)
+// PrepperFamily.org — Service Worker v38 (PWA)
 // Estrategia: las páginas se intentan en red primero y se guardan al
 // visitarlas (biblioteca offline); los archivos del sitio se sirven
 // desde la caché cuando ya están guardados. Sin conexión y sin copia
 // guardada, se muestra /offline.html.
-const CACHE = 'prepperfamily-v37';
+const CACHE = 'prepperfamily-v38';
 const CORE = [
   '/',
  '/es/', '/en/',

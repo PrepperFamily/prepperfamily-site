@@ -230,7 +230,10 @@
     document.body.style.overflow = '';
   }
 
-  function switchLanguage(targetLang) {
+  // La dirección de la misma página en el otro idioma (hreflang del
+  // <head>; si la página no tiene, la raíz del pilar equivalente; si
+  // no, la home del otro idioma). La usan la app y la web.
+  function languageUrl(targetLang) {
     var link = document.querySelector('link[rel="alternate"][hreflang="' + targetLang + '"]');
     var url = link ? link.getAttribute('href') : null;
     if (!url) {
@@ -247,7 +250,11 @@
       Object.keys(pillars).forEach(function (k) { if (p.indexOf(k) === 0) key = k; });
       url = key ? pillars[key] : (targetLang === 'es' ? '/es/' : '/');
     }
-    window.location.href = url;
+    return url;
+  }
+
+  function switchLanguage(targetLang) {
+    window.location.href = languageUrl(targetLang);
   }
 
   function initSettingsSheet() {
@@ -666,6 +673,21 @@
     return;
   }
 
+  // ── Botón de idioma de la web ─────────────────────────────────────
+  // El encabezado se carga por JS después de la página, así que su
+  // botón llega tarde con un enlace fijo a la home del otro idioma.
+  // Aquí se le pone la misma página en el otro idioma, igual que en
+  // la app (2026-12-10, pedido de Jesús). Si el JS falla, el botón
+  // sigue llevando a la home del otro idioma, como antes.
+  function fixWebLanguageButton() {
+    var targetLang = isSpanish ? 'en' : 'es';
+    document.querySelectorAll('.language-switcher').forEach(function (btn) {
+      if (btn.dataset.pfLangFixed) return;
+      btn.dataset.pfLangFixed = '1';
+      btn.setAttribute('href', languageUrl(targetLang));
+    });
+  }
+
   function wire() {
     document.querySelectorAll('.pf-install-btn').forEach(function (btn) {
       if (btn.dataset.pfWired) return;
@@ -676,6 +698,7 @@
 
   function show() {
     wire();
+    fixWebLanguageButton();
     document.querySelectorAll('.pf-install-zone').forEach(function (z) {
       z.style.display = '';
     });

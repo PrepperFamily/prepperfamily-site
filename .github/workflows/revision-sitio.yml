@@ -1,0 +1,30 @@
+# Revisión del sitio
+#
+# Cada vez que se sube un cambio a la rama principal (o se abre una
+# propuesta de cambio), GitHub revisa el sitio solo:
+#   - que todos los enlaces internos funcionen
+#   - que todas las imágenes locales existan
+#   - que cada página tenga título y descripción
+#   - que cada dirección del mapa del sitio (sitemap.xml) exista
+#
+# No publica nada ni cambia nada: solo avisa si algo falla.
+# La lógica vive en .github/scripts/revision-sitio.py
+
+name: Revisión del sitio
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  revision:
+    name: Enlaces, imágenes, títulos y mapa del sitio
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+      - name: Revisar el sitio
+        run: python3 .github/scripts/revision-sitio.py

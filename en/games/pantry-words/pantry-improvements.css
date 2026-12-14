@@ -117,3 +117,7 @@ body[data-mundo=granero]{--f1:#efe0b8;--f2:#ddbd7f}
   .juego .mundo .meta{display:none}
   .nuez-hero{width:64px;height:64px}
 }
+
+.nuez-hero{animation:nuezFlota 3.2s ease-in-out infinite}
+@keyframes nuezFlota{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-5px) rotate(1.5deg)}}
+@media (prefers-reduced-motion:reduce){.nuez-hero{animation:none}}

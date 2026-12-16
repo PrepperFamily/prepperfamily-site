@@ -254,8 +254,22 @@
   }
 
   function switchLanguage(targetLang) {
+    try { localStorage.setItem('pf-lang', targetLang); } catch (_) {}
     window.location.href = languageUrl(targetLang);
   }
+
+  // La app recuerda el último idioma: al abrirse (start_url en inglés,
+  // Almacena) vuelve al idioma en que el usuario la dejó.
+  try {
+    var storedLang = localStorage.getItem('pf-lang');
+    var currentLang = isSpanish ? 'es' : 'en';
+    if (isStandalone && storedLang && storedLang !== currentLang &&
+        window.location.pathname === base + '/en/material-support/store/') {
+      window.location.replace(languageUrl(storedLang));
+    } else {
+      localStorage.setItem('pf-lang', currentLang);
+    }
+  } catch (_) {}
 
   function initSettingsSheet() {
     addStyle('pf-app-settings-styles', [

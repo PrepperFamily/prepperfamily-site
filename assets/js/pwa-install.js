@@ -415,6 +415,19 @@
     });
     if (before) anchor.parentNode.insertBefore(row, anchor);
     else anchor.parentNode.insertBefore(row, anchor.nextSibling);
+    // Al estar en el segundo pilar, la fila se desplaza sola para
+    // centrarlo y dejar ver el tercero (Fortaleza Interior), que si
+    // no queda escondido fuera de pantalla. Solo en la app.
+    var active = row.querySelector('a.is-active');
+    if (active) {
+      var idx = Array.prototype.indexOf.call(row.children, active);
+      if (idx > 0) {
+        setTimeout(function () {
+          var target = active.offsetLeft - (row.clientWidth - active.offsetWidth) / 2;
+          row.scrollTo({ left: Math.max(0, target), behavior: 'smooth' });
+        }, 350);
+      }
+    }
   }
 
   // ── Header compacto (60 px): logo sin fondo, buscar, idioma ─────────

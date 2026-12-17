@@ -254,20 +254,24 @@
   }
 
   function switchLanguage(targetLang) {
-    try { localStorage.setItem('pf-lang', targetLang); } catch (_) {}
+    // Solo la selección hecha DENTRO de la app se recuerda: la web y la
+    // app comparten el guardado del navegador, y una visita a la web en
+    // el otro idioma no debe cambiar el idioma en que abre la app.
+    if (isStandalone) {
+      try { localStorage.setItem('pf-lang', targetLang); } catch (_) {}
+    }
     window.location.href = languageUrl(targetLang);
   }
 
   // La app recuerda el último idioma: al abrirse (start_url en inglés,
-  // Almacena) vuelve al idioma en que el usuario la dejó.
+  // Almacena) vuelve al idioma en que el usuario la dejó. El idioma
+  // guardado solo lo escribe switchLanguage, nunca una visita suelta.
   try {
     var storedLang = localStorage.getItem('pf-lang');
     var currentLang = isSpanish ? 'es' : 'en';
     if (isStandalone && storedLang && storedLang !== currentLang &&
         window.location.pathname === base + '/en/material-support/store/') {
       window.location.replace(languageUrl(storedLang));
-    } else {
-      localStorage.setItem('pf-lang', currentLang);
     }
   } catch (_) {}
 

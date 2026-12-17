@@ -60,6 +60,9 @@ p{margin:.4em 0;line-height:1.35}
 .lv button{aspect-ratio:1;border-radius:16px;border:2px solid var(--bark);background:#fff9;font:900 22px Fraunces;color:var(--bark);cursor:pointer}
 .lv small{display:block;font:900 11px Nunito;color:#d98a00;letter-spacing:1px}
 .lv button:disabled{opacity:.35}
+.lv button.next{animation:lvPulse 1.4s ease-in-out infinite;border-color:#d98a00;background:#fff3d6}
+@keyframes lvPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 #d98a0066}50%{transform:scale(1.08);box-shadow:0 0 0 10px #d98a0000}}
+.lv-guide{font-weight:900;color:var(--bark);margin:12px 0 0;font-size:15px}
 .st{font-size:44px;color:#d98a00;letter-spacing:6px;text-shadow:0 3px 0 #a86a00}
 @media(prefers-reduced-motion:reduce){#md{animation:none}}
 
@@ -222,7 +225,7 @@ const m=ov(1);m.innerHTML=`<h2>${tr(['¡Despensa a salvo!','Pantry saved!'])}</h
 $('#nx').onclick=()=>lv<5&&!G.daily?start(lv+1):menu()}
 function lose(){if(G.daily){sv.bk=Math.max(sv.bk||0,G.kills);save()}const un=Object.keys(CB).find(k=>!sv.cb.includes(k)),m=ov(1);m.innerHTML=`<h2>${tr(['Las plagas llegaron a la despensa','The pests reached the pantry'])}</h2>${G.daily?`<p>🏆 ${tr(['Plagas eliminadas','Pests defeated'])}: <b>${G.kills}</b> · ${tr(['Récord','Best'])}: <b>${sv.bk||0}</b></p>`:''}<p>${un?'💡 '+tr(['Pista: ','Hint: '])+tr(CB[un][1]):tr(['Combina defensas distintas por carril.','Mix different defenses in each lane.'])}</p><button class="b" id="rt">${tr(['Reintentar','Retry'])}</button><button class="b g" id="mm">${tr(['Menú','Menu'])}</button>`;$('#rt').onclick=()=>start(G.lv,G.daily);$('#mm').onclick=menu}
 function ov(s){const o=$('#ov');o.style.display=s?'flex':'none';pause=s;ovDraw=null;const m=$('#md');m.style.animation='none';void m.offsetWidth;m.style.animation='';return m}
-function menu(){const m=ov(1),t=today(),dn=sv.dd==t;m.innerHTML=`<h1>${tr(['Guardianes del Huerto','Garden Guardians'])}</h1><img class="hero" src="${IMGDIR}bellotero-canon.webp" alt="Bellotero"><p>${tr(['Planta defensas, combínalas y protege tu despensa.','Plant defenses, combine them, and protect your pantry.'])}</p><div class="lv">${[1,2,3,4,5].map(i=>`<button data-l="${i}" ${i>sv.lv?'disabled':''}>${i}<small>${'★'.repeat(sv.st[i]||0)||'&nbsp;'}</small></button>`).join('')}</div>
+function menu(){const m=ov(1),t=today(),dn=sv.dd==t;m.innerHTML=`<h1>${tr(['Guardianes del Huerto','Garden Guardians'])}</h1><img class="hero" src="${IMGDIR}bellotero-canon.webp" alt="Bellotero"><p>${tr(['Planta defensas, combínalas y protege tu despensa.','Plant defenses, combine them, and protect your pantry.'])}</p><p class="lv-guide">👇 ${tr(['Toca un nivel para empezar a jugar','Tap a level to start playing'])}</p><div class="lv">${[1,2,3,4,5].map(i=>`<button data-l="${i}" class="${i==Math.min(sv.lv,5)&&!(sv.st[i])?'next':''}" ${i>sv.lv?'disabled':''}>${i}<small>${'★'.repeat(sv.st[i]||0)||'&nbsp;'}</small></button>`).join('')}</div>
 <button class="b g" id="dy" ${sv.lv<2?'disabled style="opacity:.4"':''}>♾️ ${tr(['Modo infinito','Endless mode'])}${sv.bk?' · '+sv.bk:''}</button><button class="b" id="hp">${tr(['Cómo jugar','How to play'])}</button>${G&&!G.over?`<button class="b" id="cn">${tr(['Continuar','Resume'])}</button>`:''}<p style="font-size:13px;opacity:.7">💡 ${sv.cb.length}/3 ${tr(['descubrimientos','discoveries'])}</p><p style="font-size:13px;margin-top:10px"><a href="${es?'/es/':'/'}" style="color:#b86b00">← ${tr(['Volver a PrepperFamily.org','Back to PrepperFamily.org'])}</a></p>`;
 m.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>start(+b.dataset.l));$('#dy').onclick=()=>start(5,1);$('#hp').onclick=help;const c=$('#cn');if(c)c.onclick=()=>ov(0)}
 /* render */

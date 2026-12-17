@@ -400,7 +400,7 @@
     addStyle('pf-app-pillars-styles', [
       '.pf-pillars { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 14px 0 4px; }',
       '.pf-pillars::-webkit-scrollbar { display: none; }',
-      '.pf-pillars a { flex: 0 0 auto; min-height: 44px; display: inline-flex; align-items: center; padding: .5rem 1.1rem; border-radius: 999px; border: 1.5px solid rgba(39,72,40,.35); background: #fff; color: #274828; font-weight: 700; font-size: .9rem; text-decoration: none; }',
+      '.pf-pillars a { flex: 0 0 auto; min-height: 44px; display: inline-flex; align-items: center; padding: .5rem .9rem; border-radius: 999px; border: 1.5px solid rgba(39,72,40,.35); background: #fff; color: #274828; font-weight: 700; font-size: .8rem; text-decoration: none; }',
       '.pf-pillars a.is-active { background: #274828; border-color: #274828; color: #FBF6EC; }'
     ]);
     var row = document.createElement('nav');
@@ -415,19 +415,6 @@
     });
     if (before) anchor.parentNode.insertBefore(row, anchor);
     else anchor.parentNode.insertBefore(row, anchor.nextSibling);
-    // Al estar en el segundo pilar, la fila se desplaza sola para
-    // centrarlo y dejar ver el tercero (Fortaleza Interior), que si
-    // no queda escondido fuera de pantalla. Solo en la app.
-    var active = row.querySelector('a.is-active');
-    if (active) {
-      var idx = Array.prototype.indexOf.call(row.children, active);
-      if (idx > 0) {
-        setTimeout(function () {
-          var target = active.offsetLeft - (row.clientWidth - active.offsetWidth) / 2;
-          row.scrollTo({ left: Math.max(0, target), behavior: 'smooth' });
-        }, 350);
-      }
-    }
   }
 
   // ── Header compacto (60 px): logo sin fondo, buscar, idioma ─────────

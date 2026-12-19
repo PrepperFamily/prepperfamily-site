@@ -297,7 +297,19 @@
                 grid-template-columns: 1fr;
             }
         }
-    </style>
+    
+        .article-video { background: white; margin: 20px 0; padding: 18px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); border-left: 5px solid #4a7c59; }
+        .article-video h2 { color: #2c5530; font-size: 1.4em; margin-bottom: 8px; }
+        .article-video-intro { margin-bottom: 4px; }
+        .article-video-frame { position: relative; aspect-ratio: 16 / 9; margin: 14px 0 0; border-radius: 12px; overflow: hidden; background: #1d2b1f; box-shadow: 0 5px 20px rgba(0,0,0,0.15); }
+        .article-video-facade { display: block; width: 100%; height: 100%; }
+        .article-video-facade img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .article-video-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; justify-content: center; width: clamp(3.5rem, 9vw, 4.75rem); height: clamp(3.5rem, 9vw, 4.75rem); border-radius: 50%; background: rgba(44, 85, 48, .94); box-shadow: 0 8px 24px rgba(0,0,0,.35); transition: transform .2s ease, background .2s ease; }
+        .article-video-facade:hover .article-video-play, .article-video-facade:focus-visible .article-video-play { transform: translate(-50%, -50%) scale(1.08); background: #4a7c59; }
+        .article-video-facade:focus-visible { outline: 3px solid #4a7c59; outline-offset: 4px; }
+        .article-video-duration { position: absolute; right: .75rem; bottom: .75rem; padding: .15rem .55rem; border-radius: .4rem; background: rgba(0,0,0,.78); color: #fff; font-size: .85rem; font-weight: 700; line-height: 1.5; }
+        .article-video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+</style>
   <!-- Tipografía del sitio: Libre Caslon Text (todo menos títulos) -->
 <link rel="stylesheet" href="../../../../assets/css/tipografia-sitio.css">
     <link rel="manifest" href="/manifest.webmanifest">
@@ -377,6 +389,37 @@
       <p>Homemade Remedies That Last for Years</p>
       <p><em>Step-by-step guide for beginners, preppers, and self-sufficient families</em></p>
     </div>
+
+        <section class="article-video" aria-labelledby="video-title">
+            <h2 id="video-title">The article on video</h2>
+            <p class="article-video-intro">The complete guide in 4 minutes: from herb to a bottle that lasts for years.</p>
+            <div class="article-video-frame">
+                <a class="article-video-facade" href="https://youtu.be/v_fwMz3fiDw" target="_blank" rel="noopener" data-video="v_fwMz3fiDw" aria-label="Watch the video: Herbal tinctures (3:58)">
+                    <img width="1280" height="720" src="https://i.ytimg.com/vi/v_fwMz3fiDw/maxresdefault.jpg" alt="Video cover: herbal tinctures." loading="lazy">
+                    <span class="article-video-play" aria-hidden="true"><svg width="26" height="30" viewBox="0 0 26 30" aria-hidden="true" focusable="false"><path d="M2 2 L24 15 L2 28 Z" fill="#fffdf7"/></svg></span>
+                    <span class="article-video-duration" aria-hidden="true">3:58</span>
+                </a>
+            </div>
+        </section>
+<script>
+(function () {
+  var facade = document.querySelector('.article-video-facade');
+  if (!facade) return;
+  facade.addEventListener('click', function (e) {
+    e.preventDefault();
+    var id = facade.getAttribute('data-video');
+    var frame = facade.closest('.article-video-frame');
+    var iframe = document.createElement('iframe');
+    iframe.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&cc_load_policy=0';
+    iframe.title = facade.getAttribute('aria-label') || 'Video';
+    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    iframe.allowFullscreen = true;
+    frame.innerHTML = '';
+    frame.appendChild(iframe);
+  });
+})();
+</script>
+
 
     <div class="section">
       <h2><span class="icon">🎯</span>1. Choosing the Herbs</h2>

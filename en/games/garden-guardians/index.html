@@ -60,11 +60,18 @@ p{margin:.4em 0;line-height:1.35}
 .lv button{aspect-ratio:1;border-radius:16px;border:2px solid var(--bark);background:#fff9;font:900 22px Fraunces;color:var(--bark);cursor:pointer}
 .lv small{display:block;font:900 11px Nunito;color:#d98a00;letter-spacing:1px}
 .lv button:disabled{opacity:.35}
-.lv button.next{animation:lvPulse 1.4s ease-in-out infinite;border-color:#d98a00;background:#fff3d6}
-@keyframes lvPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 #d98a0066}50%{transform:scale(1.08);box-shadow:0 0 0 10px #d98a0000}}
-.lv-guide{font-weight:900;color:var(--bark);margin:12px 0 0;font-size:15px}
+.lv button.locked{opacity:.45;filter:grayscale(.7);cursor:not-allowed;background:#e8dcc0}
+.lv button.locked small{font-size:15px;letter-spacing:0}
+.lv button.shake{animation:lvShake .35s}
+@keyframes lvShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+#lvmsg{min-height:21px;color:#b86b00;font-weight:900;margin:2px 0 0}
+.lv button.next{position:relative;z-index:1;animation:lvPulse 1.4s ease-in-out infinite;border-color:#d98a00;background:radial-gradient(circle at 50% 40%,#fffbe8,#ffe9b0)}
+.lv button.next::before{content:'';position:absolute;inset:-14px;border-radius:24px;background:radial-gradient(circle,#ffe27a99,#ffe27a00 70%);z-index:-1;animation:lvGlow 1.4s ease-in-out infinite;pointer-events:none}
+@keyframes lvPulse{0%,100%{transform:scale(1);box-shadow:0 0 6px 2px #f6b75688,0 0 0 0 #d98a0066}50%{transform:scale(1.09);box-shadow:0 0 22px 8px #f6b756cc,0 0 0 10px #d98a0000}}
+@keyframes lvGlow{0%,100%{opacity:.35;transform:scale(.92)}50%{opacity:1;transform:scale(1.08)}}
+.b.g.next-glow{animation:lvPulse 1.4s ease-in-out infinite}
 .st{font-size:44px;color:#d98a00;letter-spacing:6px;text-shadow:0 3px 0 #a86a00}
-@media(prefers-reduced-motion:reduce){#md{animation:none}}
+@media(prefers-reduced-motion:reduce){#md,.lv button.next,.lv button.next::before,.lv button.shake,.b.g.next-glow{animation:none}}
 
 @media (orientation:landscape){
 #app{flex-direction:row;max-width:none;position:relative;padding-bottom:12px}
@@ -173,7 +180,8 @@ const ring=(a,b,c)=>G.fx.push({x:a,y:b,r:1,l:.5,m:.5,c,ring:1});
 const txt=(a,b,s,c='#fff')=>G.tx.push({x:a,y:b,s,l:.9,c});
 const tip=(s,ms=6500)=>{const t=$('#tip');t.textContent=s;t.style.opacity=1;clearTimeout(tip.h);tip.h=setTimeout(()=>t.style.opacity=0,ms)};
 /* partida */
-function start(lv,daily){ov(0);const av=ORD.slice(0,Math.min(5,(daily?sv.lv:lv)+1));rng=mb(daily?Date.now()&0xffff:lv*7919);
+const unlocked=i=>i==1||(sv.st[i-1]||0)>0;
+function start(lv,daily){if(!daily&&!unlocked(lv)){menu();const g=$('#lvmsg');if(g)g.textContent='🔒 '+tr(['Gana el nivel anterior para desbloquear este','Win the previous level to unlock this one']);return}ov(0);const av=ORD.slice(0,Math.min(5,(daily?sv.lv:lv)+1));rng=mb(daily?Date.now()&0xffff:lv*7919);
 const D=daily?{n:28,w:[4,3,3]}:LV[lv],sc=[];let t=lv==1&&!daily?20:14;const sw=D.n*.6|0;
 for(let i=0;i<D.n;i++){t+=(1.6+rng()*3.6)*(1.1-i/D.n*.5);const w=[D.w[0],i>D.n*.3?D.w[1]:0,D.w[2]],tt=w[0]+w[1]+w[2];let q=rng()*tt,k='a';if(q>w[0])k=q>w[0]+w[1]?'m':'b';
 sc.push({t,r:rng()*R|0,k});if(i==sw)for(let j=1;j<4;j++)sc.push({t,r:(sc[sc.length-1].r+j*2)%R,k:'a'})}
@@ -225,9 +233,9 @@ const m=ov(1);m.innerHTML=`<h2>${tr(['¡Despensa a salvo!','Pantry saved!'])}</h
 $('#nx').onclick=()=>lv<5&&!G.daily?start(lv+1):menu()}
 function lose(){if(G.daily){sv.bk=Math.max(sv.bk||0,G.kills);save()}const un=Object.keys(CB).find(k=>!sv.cb.includes(k)),m=ov(1);m.innerHTML=`<h2>${tr(['Las plagas llegaron a la despensa','The pests reached the pantry'])}</h2>${G.daily?`<p>🏆 ${tr(['Plagas eliminadas','Pests defeated'])}: <b>${G.kills}</b> · ${tr(['Récord','Best'])}: <b>${sv.bk||0}</b></p>`:''}<p>${un?'💡 '+tr(['Pista: ','Hint: '])+tr(CB[un][1]):tr(['Combina defensas distintas por carril.','Mix different defenses in each lane.'])}</p><button class="b" id="rt">${tr(['Reintentar','Retry'])}</button><button class="b g" id="mm">${tr(['Menú','Menu'])}</button>`;$('#rt').onclick=()=>start(G.lv,G.daily);$('#mm').onclick=menu}
 function ov(s){const o=$('#ov');o.style.display=s?'flex':'none';pause=s;ovDraw=null;const m=$('#md');m.style.animation='none';void m.offsetWidth;m.style.animation='';return m}
-function menu(){const m=ov(1),t=today(),dn=sv.dd==t;m.innerHTML=`<h1>${tr(['Guardianes del Huerto','Garden Guardians'])}</h1><img class="hero" src="${IMGDIR}bellotero-canon.webp" alt="Bellotero"><p>${tr(['Planta defensas, combínalas y protege tu despensa.','Plant defenses, combine them, and protect your pantry.'])}</p><p class="lv-guide">👇 ${tr(['Toca un nivel para empezar a jugar','Tap a level to start playing'])}</p><div class="lv">${[1,2,3,4,5].map(i=>`<button data-l="${i}" class="${i==Math.min(sv.lv,5)&&!(sv.st[i])?'next':''}" ${i>sv.lv?'disabled':''}>${i}<small>${'★'.repeat(sv.st[i]||0)||'&nbsp;'}</small></button>`).join('')}</div>
-<button class="b g" id="dy" ${sv.lv<2?'disabled style="opacity:.4"':''}>♾️ ${tr(['Modo infinito','Endless mode'])}${sv.bk?' · '+sv.bk:''}</button><button class="b" id="hp">${tr(['Cómo jugar','How to play'])}</button>${G&&!G.over?`<button class="b" id="cn">${tr(['Continuar','Resume'])}</button>`:''}<p style="font-size:13px;opacity:.7">💡 ${sv.cb.length}/3 ${tr(['descubrimientos','discoveries'])}</p><p style="font-size:13px;margin-top:10px"><a href="${es?'/es/juegos/':'/en/games/'}" style="color:#b86b00">← ${tr(['Volver a Juegos','Back to Games'])}</a></p>`;
-m.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>start(+b.dataset.l));$('#dy').onclick=()=>start(5,1);$('#hp').onclick=help;const c=$('#cn');if(c)c.onclick=()=>ov(0)}
+function menu(){const m=ov(1),t=today(),dn=sv.dd==t;let prog=1;while(prog<5&&(sv.st[prog]||0)>0)prog++;if(sv.lv<prog){sv.lv=prog;save()}const nextLv=[1,2,3,4,5].find(i=>unlocked(i)&&!(sv.st[i]))||0;m.innerHTML=`<h1>${tr(['Guardianes del Huerto','Garden Guardians'])}</h1><img class="hero" src="${IMGDIR}bellotero-canon.webp" alt="Bellotero"><p>${tr(['Planta defensas, combínalas y protege tu despensa.','Plant defenses, combine them, and protect your pantry.'])}</p><div class="lv">${[1,2,3,4,5].map(i=>`<button data-l="${i}" class="${i==nextLv?'next':''}${unlocked(i)?'':' locked'}" ${unlocked(i)?'':'aria-disabled="true"'}>${i}<small>${unlocked(i)?('★'.repeat(sv.st[i]||0)||'&nbsp;'):'🔒'}</small></button>`).join('')}</div><p id="lvmsg" aria-live="polite"></p>
+<button class="b g${nextLv?'':' next-glow'}" id="dy" ${sv.lv<2?'disabled style="opacity:.4"':''}>♾️ ${tr(['Modo infinito','Endless mode'])}${sv.bk?' · '+sv.bk:''}</button><button class="b" id="hp">${tr(['Cómo jugar','How to play'])}</button>${G&&!G.over?`<button class="b" id="cn">${tr(['Continuar','Resume'])}</button>`:''}<p style="font-size:13px;opacity:.7">💡 ${sv.cb.length}/3 ${tr(['descubrimientos','discoveries'])}</p><p style="font-size:13px;margin-top:10px"><a href="${es?'/es/juegos/':'/en/games/'}" style="color:#b86b00">← ${tr(['Volver a Juegos','Back to Games'])}</a></p>`;
+m.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{const i=+b.dataset.l;if(!unlocked(i)){$('#lvmsg').textContent='🔒 '+tr(['Gana el nivel anterior para desbloquear este','Win the previous level to unlock this one']);b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');sfx(160,.15,'square',.05);return}start(i)});$('#dy').onclick=()=>start(5,1);$('#hp').onclick=help;const c=$('#cn');if(c)c.onclick=()=>ov(0)}
 /* render */
 function ren(dt){T+=dt;const g=x;g.setTransform(dpr,0,0,dpr,0,0);
 if(!G||!bg){g.fillStyle='#1c1033';g.fillRect(0,0,W,H);return}

@@ -11,20 +11,20 @@
     }
 
     #pf-support-combined {
-      --pf-bg-1: #f5f7fa;
-      --pf-bg-2: #c3cfe2;
+      --pf-bg-1: #faf6ec;
+      --pf-bg-2: #eadfc6;
       --pf-card: #ffffff;
       --pf-text: #1f2937;
       --pf-muted: #6b7280;
-      --pf-border: #e5e7eb;
+      --pf-border: #e3d7bd;
       --pf-blue: #1a6ef5;
       --pf-blue-dark: #1458d0;
-      --pf-purple-1: #667eea;
-      --pf-purple-2: #764ba2;
+      --pf-purple-1: #2f5d3a;
+      --pf-purple-2: #1c4028;
       --pf-green-1: #28a745;
       --pf-green-2: #20c997;
-      --pf-pink-1: #f093fb;
-      --pf-pink-2: #f5576c;
+      --pf-pink-1: #c46a3d;
+      --pf-pink-2: #96502c;
       --pf-radius-xl: 24px;
       --pf-radius-lg: 18px;
       --pf-radius-md: 14px;
@@ -173,7 +173,7 @@
     #pf-support-combined .pf-method {
       border: 1px solid var(--pf-border);
       border-radius: 20px;
-      background: linear-gradient(135deg, #f8f9fa 0%, #eef2f7 100%);
+      background: linear-gradient(135deg, #fdfaf2 0%, #f4ecd9 100%);
       box-shadow: 0 8px 22px rgba(0, 0, 0, 0.06);
       overflow: hidden;
     }
@@ -189,20 +189,20 @@
 
     #pf-support-combined .pf-method-badge {
       flex-shrink: 0;
-      width: 58px;
-      height: 58px;
+      width: 50px;
+      height: 50px;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #fff;
-      font-size: 1.6rem;
+      color: #2a1f0d;
+      font-size: 1.4rem;
       font-weight: 600;
       line-height: 1;
       letter-spacing: 0;
       font-variant-numeric: lining-nums tabular-nums;
-      box-shadow: 0 6px 16px rgba(102, 126, 234, 0.35);
-      background: linear-gradient(135deg, var(--pf-purple-1) 0%, var(--pf-purple-2) 100%);
+      box-shadow: 0 6px 16px rgba(201, 138, 44, 0.35);
+      background: linear-gradient(135deg, #f2c063 0%, #dd9a33 100%);
       font-family: var(--pf-font-display) !important;
     }
 
@@ -358,22 +358,6 @@
       box-shadow: 0 8px 22px rgba(0, 0, 0, 0.06);
     }
 
-    #pf-support-combined .pf-step-badge {
-      flex-shrink: 0;
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--pf-font-ui);
-      font-size: 1.4rem;
-      font-weight: 700;
-      line-height: 1;
-      color: #fff;
-      background: linear-gradient(135deg, var(--pf-purple-1) 0%, var(--pf-purple-2) 100%);
-      box-shadow: 0 6px 16px rgba(102, 126, 234, 0.35);
-    }
 
     #pf-support-combined .pf-step-title {
       font-family: var(--pf-font-display);
@@ -433,6 +417,10 @@
       transition: transform .2s ease, box-shadow .2s ease;
     }
 
+    #pf-support-combined .pf-button > span:first-of-type {
+      text-wrap: balance;
+    }
+
     #pf-support-combined .pf-button svg {
       width: 24px;
       height: 24px;
@@ -477,7 +465,7 @@
       text-align: center;
       border-radius: 18px;
       margin: 12px 22px 24px;
-      box-shadow: 0 12px 30px rgba(245, 87, 108, 0.25);
+      box-shadow: 0 12px 30px rgba(150, 80, 44, 0.28);
     }
 
     #pf-support-combined .pf-final-text {
@@ -668,8 +656,11 @@
         align-items: flex-start;
       }
 
-      #pf-support-combined .pf-step-badge {
-        margin: 0;
+
+      #pf-support-combined .pf-button {
+        padding: 15px 14px;
+        font-size: 1.08rem;
+        gap: 8px;
       }
 
       #pf-support-combined .pf-step-title {
@@ -745,7 +736,6 @@
 
         <div class="pf-steps">
           <div class="pf-step">
-            <div class="pf-step-badge">☑</div>
             <div>
               <h4 class="pf-step-title">Entra a Amazon a través de cualquiera de nuestros enlaces</h4>
               <p class="pf-step-text">Enlaces de afiliado seguros.</p>
@@ -756,7 +746,6 @@
           </div>
 
           <div class="pf-step">
-            <div class="pf-step-badge">☑</div>
             <div>
               <h4 class="pf-step-title">¿No te interesa este producto? Simplemente busca lo que realmente necesitas</h4>
               <p class="pf-step-text">Elige cualquier producto y compra como siempre.</p>
@@ -765,7 +754,6 @@
           </div>
 
           <div class="pf-step">
-            <div class="pf-step-badge">✔</div>
             <div>
               <h4 class="pf-step-title">Eso es todo</h4>
               <p class="pf-step-text">Si compras con mis enlaces de Amazon, gano una comisión sin costo extra para ti. Para eso: abre cualquiera de nuestros enlaces, compra dentro de <strong>24 horas o mete el producto al carrito en ese plazo con tu cuenta iniciada y tendrás 90 días para pagar.</strong> No uses otros enlaces de afiliados antes de pagar ni saques el producto del carrito. <strong>Si el enlace se abre en la app de Amazon, funciona igual.</strong></p>

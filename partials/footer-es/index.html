@@ -41,7 +41,7 @@
       --pf-fs-base: clamp(1.03rem, 0.99rem + 0.22vw, 1.12rem);
       --pf-fs-md: clamp(1.13rem, 1.06rem + 0.32vw, 1.26rem);
       --pf-fs-lg: clamp(1.38rem, 1.24rem + 0.65vw, 1.62rem);
-      --pf-fs-xl: clamp(1.85rem, 1.45rem + 1.80vw, 2.55rem);
+      --pf-fs-xl: clamp(1.45rem, 1.25rem + 1.10vw, 2.05rem);
 
       font-family: var(--pf-font-ui);
       font-size: var(--pf-fs-base);
@@ -135,7 +135,8 @@
       font-style: normal;
       letter-spacing: -0.008em;
       margin: 10px auto 0;
-      max-width: 19ch;
+      max-width: 26ch;
+      text-transform: none;
       text-shadow: 0 2px 14px rgba(0, 0, 0, 0.22);
       line-height: 1.16;
       text-wrap: balance;
@@ -147,8 +148,8 @@
       font-size: var(--pf-fs-sm);
       font-style: normal;
       font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      text-transform: none;
       line-height: 1.45;
     }
 
@@ -592,18 +593,22 @@
       }
 
       #pf-support-combined .pf-header {
-        padding: 30px 18px 28px;
+        padding: 22px 18px 20px;
+      }
+
+      #pf-support-combined .pf-logo {
+        max-width: 132px;
       }
 
       #pf-support-combined .pf-header-title {
-        font-size: clamp(1.62rem, 7vw, 2rem);
-        line-height: 1.18;
+        font-size: clamp(1.28rem, 5.4vw, 1.5rem);
+        line-height: 1.28;
         letter-spacing: -0.008em;
       }
 
       #pf-support-combined .pf-header-subtitle {
-        font-size: 0.78rem;
-        letter-spacing: 0.2em;
+        font-size: 0.92rem;
+        letter-spacing: 0.04em;
       }
 
       #pf-support-combined .pf-methods {
@@ -621,7 +626,7 @@
       }
 
       #pf-support-combined .pf-method-title {
-        font-size: 1.42rem;
+        font-size: 1.24rem;
       }
 
       #pf-support-combined .pf-donate-top {
@@ -636,7 +641,7 @@
       }
 
       #pf-support-combined .pf-donate-title {
-        font-size: 1.26rem;
+        font-size: 1.14rem;
       }
 
       #pf-support-combined .pf-donate-subtitle {
@@ -668,7 +673,7 @@
       }
 
       #pf-support-combined .pf-step-title {
-        font-size: 1.24rem;
+        font-size: 1.12rem;
       }
 
       #pf-support-combined .pf-step-text {
@@ -682,7 +687,7 @@
       }
 
       #pf-support-combined .pf-final-text {
-        font-size: 1.18rem;
+        font-size: 1.06rem;
       }
 
       #pf-sitemap h3 {

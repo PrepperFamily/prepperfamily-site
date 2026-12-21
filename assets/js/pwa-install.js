@@ -91,7 +91,7 @@
   // vive en el encabezado, como en la web, para que se vea más.)
   function initAppMenu() {
     var savedLabel = isSpanish ? 'Guardados' : 'Saved';
-    var donateLabel = isSpanish ? 'Donar' : 'Donate';
+    var donateLabel = isSpanish ? 'Sembrar' : 'Sow';
     var exploreLabel = isSpanish ? 'Explorar' : 'Explore';
 
     var savedCount = readSaved().length;
@@ -100,7 +100,7 @@
     var newCount = savedCount - seenCount;
 
     var svgBookmark = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 4h10v16l-5-3.6L7 20V4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
-    var svgHeart = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20.5C7 16.5 3.5 13.3 3.5 9.6 3.5 7 5.5 5 8 5c1.6 0 3.1.8 4 2.1C12.9 5.8 14.4 5 16 5c2.5 0 4.5 2 4.5 4.6 0 3.7-3.5 6.9-8.5 10.9z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
+    var svgHeart = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21v-8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M12 13c0-3.3-2.7-6-6-6H4v2c0 3.3 2.7 6 6 6h2z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 11c0-3.3 2.7-6 6-6h2v2c0 3.3-2.7 6-6 6h-2z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
 
     var svgCompass = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><polygon points="15.5,8.5 13.5,13.5 8.5,15.5 10.5,10.5" fill="currentColor"/></svg>';
 

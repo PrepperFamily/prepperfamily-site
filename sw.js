@@ -3,7 +3,7 @@
 // visitarlas (biblioteca offline); los archivos del sitio se sirven
 // desde la caché cuando ya están guardados. Sin conexión y sin copia
 // guardada, se muestra /offline.html.
-const CACHE = 'prepperfamily-v72';
+const CACHE = 'prepperfamily-v73';
 const CORE = [
   '/',
  '/es/', '/en/',

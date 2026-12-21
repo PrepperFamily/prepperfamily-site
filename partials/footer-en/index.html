@@ -380,21 +380,64 @@
     }
 
     #pf-support-combined .pf-button {
-      display: inline-block;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
       width: 100%;
       text-align: center;
-      background: linear-gradient(135deg, var(--pf-green-1) 0%, var(--pf-green-2) 100%);
-      color: #fff;
+      background: linear-gradient(135deg, #f8b84e 0%, #e8a83c 100%);
+      color: #1a2a1a;
       border: none;
-      padding: 10px 16px;
+      padding: 16px 18px;
       font-family: var(--pf-font-ui);
-      font-size: var(--pf-fs-sm);
-      font-weight: 700;
-      letter-spacing: 0.02em;
-      line-height: 1.4;
-      border-radius: 8px;
-      box-shadow: 0 4px 15px rgba(40,167,69,.3);
-      margin-top: 4px;
+      font-size: var(--pf-fs-md);
+      font-weight: 800;
+      letter-spacing: 0.012em;
+      line-height: 1.25;
+      text-decoration: none;
+      border-radius: 16px;
+      box-shadow: 0 10px 24px rgba(248,184,78,0.35);
+      margin-top: 10px;
+      animation: pf-amazon-pulse 2.4s ease-in-out infinite;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    #pf-support-combined .pf-button svg {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    #pf-support-combined .pf-button .pf-button-arrow {
+      display: inline-block;
+      animation: pf-amazon-arrow 2.4s ease-in-out infinite;
+    }
+
+    #pf-support-combined .pf-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(248,184,78,0.45);
+    }
+
+    #pf-support-combined .pf-button:active {
+      transform: translateY(0) scale(0.99);
+    }
+
+    @keyframes pf-amazon-pulse {
+      0%, 100% { box-shadow: 0 10px 24px rgba(248,184,78,0.35); }
+      50% { box-shadow: 0 12px 34px rgba(248,184,78,0.65), 0 0 0 6px rgba(248,184,78,0.18); }
+    }
+
+    @keyframes pf-amazon-arrow {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(4px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #pf-support-combined .pf-button,
+      #pf-support-combined .pf-button .pf-button-arrow {
+        animation: none;
+      }
     }
 
     #pf-support-combined .pf-final {
@@ -672,7 +715,7 @@
               <p class="pf-step-text">Secure affiliate links.</p>
               <img width="1200" height="619" src="/assets/images/footer/link.webp" alt="Affiliate links" class="pf-step-image">
               <p class="pf-step-text">For example: Gentian Violet 1%</p>
-              <a href="https://amzn.to/3MNLih1" class="pf-button" target="_blank" rel="nofollow noopener noreferrer">Click to view on Amazon</a>
+              <a href="https://amzn.to/3MNLih1" class="pf-button" target="_blank" rel="nofollow noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><circle cx="9" cy="20" r="1.6" fill="currentColor"/><circle cx="17" cy="20" r="1.6" fill="currentColor"/><path d="M3 4h2.2l2.3 11.2a1.8 1.8 0 0 0 1.8 1.4h7.9a1.8 1.8 0 0 0 1.8-1.4L20.5 8H6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> <span>Click to view on Amazon</span> <span class="pf-button-arrow" aria-hidden="true">→</span></a>
             </div>
           </div>
 

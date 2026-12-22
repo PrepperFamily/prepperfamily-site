@@ -574,8 +574,28 @@
       color: #6d4c05;
     }
 
-    /* Tienda: píldora verde bosque, como botón de la casa */
-    #pf-sitemap > ul > li:last-child {
+    /* Inicio: terracota cálido, destaca como puerta de entrada */
+    #pf-sitemap > ul > li:first-child {
+      background: linear-gradient(135deg, #b55a30 0%, #8f3f1f 100%);
+      border-color: rgba(143, 63, 31, 0.4);
+      padding: 16px;
+    }
+
+    #pf-sitemap > ul > li:first-child > a {
+      background: transparent;
+      color: #ffe9d6;
+      font-size: var(--pf-fs-md);
+      padding: 4px 10px;
+    }
+
+    #pf-sitemap > ul > li:first-child > a:hover,
+    #pf-sitemap > ul > li:first-child > a:focus-visible {
+      background: rgba(255, 233, 214, 0.16);
+      color: #fff3e6;
+    }
+
+    /* Comunidad, Juegos y Tienda: verde bosque, como botones de la casa */
+    #pf-sitemap > ul > li:nth-child(n+5) {
       display: flex;
       align-items: center;
       justify-content: center;
@@ -584,15 +604,15 @@
       padding: 16px;
     }
 
-    #pf-sitemap > ul > li:last-child > a {
+    #pf-sitemap > ul > li:nth-child(n+5) > a {
       background: transparent;
       color: #f0d493;
       font-size: var(--pf-fs-md);
       padding: 4px 10px;
     }
 
-    #pf-sitemap > ul > li:last-child > a:hover,
-    #pf-sitemap > ul > li:last-child > a:focus-visible {
+    #pf-sitemap > ul > li:nth-child(n+5) > a:hover,
+    #pf-sitemap > ul > li:nth-child(n+5) > a:focus-visible {
       background: rgba(240, 212, 147, 0.16);
       color: #f7e3ae;
     }

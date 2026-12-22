@@ -537,15 +537,19 @@
 
     #pf-sitemap > ul {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(215px, 100%), 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
       gap: 14px;
     }
 
     #pf-sitemap > ul > li {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
       background: rgba(255, 255, 255, 0.72);
       border: 1px solid rgba(227, 215, 189, 0.9);
       border-radius: 18px;
-      padding: 16px 16px 12px;
+      padding: 16px 12px;
       font-weight: 700;
       font-size: var(--pf-fs-base);
       letter-spacing: 0.002em;
@@ -591,38 +595,6 @@
     #pf-sitemap > ul > li:last-child > a:focus-visible {
       background: rgba(240, 212, 147, 0.16);
       color: #f7e3ae;
-    }
-
-    #pf-sitemap ul ul {
-      margin-top: 12px;
-    }
-
-    #pf-sitemap ul ul li {
-      font-weight: 400;
-      font-size: var(--pf-fs-sm);
-      letter-spacing: 0.004em;
-      line-height: 1.5;
-      margin-bottom: 2px;
-    }
-
-    #pf-sitemap ul ul a {
-      display: block;
-      color: #3d362e;
-      border-radius: 10px;
-      padding: 6px 8px;
-      transition: background 0.2s ease, color 0.2s ease;
-    }
-
-    #pf-sitemap ul ul a::before {
-      content: "\203A\00A0";
-      color: #cfa435;
-      font-weight: 700;
-    }
-
-    #pf-sitemap ul ul a:hover,
-    #pf-sitemap ul ul a:focus-visible {
-      background: rgba(207, 164, 53, 0.14);
-      color: #8a6006;
     }
 
     #pf-sitemap a {
@@ -774,12 +746,9 @@
       }
 
       #pf-sitemap > ul > li {
-        padding: 14px 14px 10px;
+        padding: 14px;
       }
 
-      #pf-sitemap ul ul a {
-        padding: 8px;
-      }
     }
   </style>
 
@@ -870,40 +839,13 @@
     <h3>Mapa del sitio</h3>
 
     <ul>
-      <li>
-        <a href="/es/fortaleza-interior/">Fortaleza interior</a>
-        <ul>
-          <li><a href="/es/fortaleza-interior/apologetica/">Apologética: Defensa de la Fé</a></li>
-          <li><a href="/es/fortaleza-interior/conceptos-cristianos-basicos/">Conceptos Cristianos Básicos</a></li>
-          <li><a href="/es/fortaleza-interior/biblia/">Biblia: La Verdad Revelada</a></li>
-          <li><a href="/es/fortaleza-interior/oraciones/">Una familia que reza unida...</a></li>
-          <li><a href="/es/fortaleza-interior/fe-en-tiempos-dificiles/">Fé en Tiempos Dificiles</a></li>
-        </ul>
-      </li>
-
-      <li>
-        <a href="/es/sustento-material/">Sustento material</a>
-        <ul>
-          <li><a href="/es/sustento-material/unidades-familiares-de-produccion/">Unidades Familiares de Producción</a></li>
-          <li><a href="/es/sustento-material/cultiva/">CULTIVA: Alimentos y medicina</a></li>
-          <li><a href="/es/sustento-material/prepara/">PREPARA: Materiales básicos</a></li>
-          <li><a href="/es/sustento-material/almacena/">ALMACENA: Alimentos y medicina</a></li>
-        </ul>
-      </li>
-
-      <li>
-        <a href="/es/resistencia-familiar/">Resistencia familiar</a>
-        <ul>
-          <li><a href="/es/resistencia-familiar/roles-estructura/">Roles y Estructura</a></li>
-          <li><a href="/es/resistencia-familiar/educacion-en-casa/">Educación en casa</a></li>
-          <li><a href="/es/resistencia-familiar/proteccion-del-hogar/">Protección del hogar</a></li>
-          <li><a href="/es/resistencia-familiar/economia-domestica/">Economía domestica</a></li>
-        </ul>
-      </li>
-
-      <li>
-        <a href="/es/tienda/">Tienda</a>
-      </li>
+      <li><a href="/es/">Inicio</a></li>
+      <li><a href="/es/fortaleza-interior/">Fortaleza interior</a></li>
+      <li><a href="/es/sustento-material/">Sustento material</a></li>
+      <li><a href="/es/resistencia-familiar/">Resistencia familiar</a></li>
+      <li><a href="/es/#community">Comunidad</a></li>
+      <li><a href="/es/juegos/">Juegos</a></li>
+      <li><a href="/es/tienda/">Tienda</a></li>
     </ul>
 
     <div class="pf-footer-bottom">

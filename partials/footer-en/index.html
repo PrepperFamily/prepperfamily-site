@@ -537,15 +537,19 @@
 
     #pf-sitemap > ul {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(215px, 100%), 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
       gap: 14px;
     }
 
     #pf-sitemap > ul > li {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
       background: rgba(255, 255, 255, 0.72);
       border: 1px solid rgba(227, 215, 189, 0.9);
       border-radius: 18px;
-      padding: 16px 16px 12px;
+      padding: 16px 12px;
       font-weight: 700;
       font-size: var(--pf-fs-base);
       letter-spacing: 0.002em;
@@ -591,38 +595,6 @@
     #pf-sitemap > ul > li:last-child > a:focus-visible {
       background: rgba(240, 212, 147, 0.16);
       color: #f7e3ae;
-    }
-
-    #pf-sitemap ul ul {
-      margin-top: 12px;
-    }
-
-    #pf-sitemap ul ul li {
-      font-weight: 400;
-      font-size: var(--pf-fs-sm);
-      letter-spacing: 0.004em;
-      line-height: 1.5;
-      margin-bottom: 2px;
-    }
-
-    #pf-sitemap ul ul a {
-      display: block;
-      color: #3d362e;
-      border-radius: 10px;
-      padding: 6px 8px;
-      transition: background 0.2s ease, color 0.2s ease;
-    }
-
-    #pf-sitemap ul ul a::before {
-      content: "\203A\00A0";
-      color: #cfa435;
-      font-weight: 700;
-    }
-
-    #pf-sitemap ul ul a:hover,
-    #pf-sitemap ul ul a:focus-visible {
-      background: rgba(207, 164, 53, 0.14);
-      color: #8a6006;
     }
 
     #pf-sitemap a {
@@ -774,12 +746,9 @@
       }
 
       #pf-sitemap > ul > li {
-        padding: 14px 14px 10px;
+        padding: 14px;
       }
 
-      #pf-sitemap ul ul a {
-        padding: 8px;
-      }
     }
   </style>
 
@@ -870,40 +839,13 @@
     <h3>Site map</h3>
 
     <ul>
-      <li>
-        <a href="/en/inner-strength/">Inner Strength</a>
-        <ul>
-          <li><a href="/en/inner-strength/apologetics/">Apologetics: Defense of the faith</a></li>
-          <li><a href="/en/inner-strength/basic-christian-concepts/">Basic Christian Concepts</a></li>
-          <li><a href="/en/inner-strength/bible/">Bible: The revealed truth</a></li>
-          <li><a href="/en/inner-strength/prays/">A family that prays together...</a></li>
-          <li><a href="/en/inner-strength/faith-in-difficult-times/">Faith in difficult Times</a></li>
-        </ul>
-      </li>
-
-      <li>
-        <a href="/en/material-support/">Material Support</a>
-        <ul>
-          <li><a href="/en/material-support/family-production-units/">Family Food Production Units</a></li>
-          <li><a href="/en/material-support/grow/">GROW: Food & Medicine</a></li>
-          <li><a href="/en/material-support/prepare/">PREPARE: Basic Materials</a></li>
-          <li><a href="/en/material-support/store/">STORE: Food & Medicine</a></li>
-        </ul>
-      </li>
-
-      <li>
-        <a href="/en/family-resilience/">Family Resilience</a>
-        <ul>
-          <li><a href="/en/family-resilience/roles-structure/">Roles & Structure</a></li>
-          <li><a href="/en/family-resilience/homeschooling/">Homeschooling</a></li>
-          <li><a href="/en/family-resilience/home-protection/">Home Protection</a></li>
-          <li><a href="/en/family-resilience/household-economy/">Household Economy</a></li>
-        </ul>
-      </li>
-
-      <li>
-        <a href="/en/shop/">Shop</a>
-      </li>
+      <li><a href="/">Home</a></li>
+      <li><a href="/en/inner-strength/">Inner Strength</a></li>
+      <li><a href="/en/material-support/">Material Support</a></li>
+      <li><a href="/en/family-resilience/">Family Resilience</a></li>
+      <li><a href="/#community">Community</a></li>
+      <li><a href="/en/games/">Games</a></li>
+      <li><a href="/en/shop/">Shop</a></li>
     </ul>
 
     <div class="pf-footer-bottom">

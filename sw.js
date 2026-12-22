@@ -1,10 +1,10 @@
-// PrepperFamily.org — Service Worker v94 (PWA)
+// PrepperFamily.org — Service Worker v95 (PWA)
 // Estrategia: páginas, partials (header/footer/apoyo), JS, CSS y JSON
 // van red primero (con copia en caché para sin conexión), así la app
 // instalada ve los cambios al abrir sin esperar al ciclo de
 // actualización del SW. Imágenes y fuentes: caché primero.
 // Sin conexión y sin copia guardada, se muestra /offline.html.
-const CACHE = 'prepperfamily-v94';
+const CACHE = 'prepperfamily-v95';
 const CORE = [
   '/',
  '/es/', '/en/',

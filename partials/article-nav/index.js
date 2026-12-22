@@ -91,24 +91,25 @@
         gap: 6px;
         appearance: none;
         -webkit-appearance: none;
-        background: transparent;
-        border: 1px solid transparent;
+        background: linear-gradient(135deg, #e8cf8a 0%, #c9a84c 100%);
+        border: 1.5px solid rgba(122, 90, 24, 0.55);
         border-radius: 999px;
-        padding: 6px 12px;
+        padding: 8px 14px;
         font: inherit;
         font-size: 0.875rem;
-        font-weight: 600;
+        font-weight: 800;
         letter-spacing: 0.01em;
-        color: inherit;
-        opacity: 0.75;
+        color: #2a1e0a;
+        opacity: 1;
         cursor: pointer;
         white-space: nowrap;
-        transition: opacity 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+        box-shadow: 0 4px 14px rgba(122, 90, 24, 0.22);
+        transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
       }
       .pf-article-nav-products:hover {
-        opacity: 1;
-        border-color: rgba(160, 120, 60, 0.25);
-        background: rgba(160, 120, 60, 0.07);
+        transform: translateY(-1px);
+        box-shadow: 0 7px 20px rgba(122, 90, 24, 0.28);
+        background: linear-gradient(135deg, #f0dda4 0%, #d9b84f 100%);
       }
       .pf-article-nav-install {
         appearance: none;
@@ -439,49 +440,51 @@
       </div>
     `;
     const productsBtn = document.getElementById("pf-article-nav-products-btn");
-    if (productsBtn) productsBtn.addEventListener("click", scrollToProducts);
-    watchProducts();
+    if (productsBtn) productsBtn.addEventListener("click", scrollToProductsOrSources);
+    showProductsButton();
   }
 
-  // ── Ver productos (solo si el artículo los tiene) ──────────────────────
-  // Los partials tienen tres estilos: con envoltura .pf-recs-products,
-  // con grid .pf-recs-grid sin envoltura, y antiguos sin ninguna clase
-  // pf-recs (grid .products-grid/.productos-grid/.pf-products-grid).
-  // El botón debe salir en los tres: los productos se reconocen por su
-  // enlace de Amazon (las fuentes nunca enlazan a Amazon).
+  // ── Ver productos (siempre en la app) ───────────────────────────────────
+  // Regla de Jesús (2026-12-21): todo artículo de la app lleva el botón
+  // «Ver productos» arriba. Si el artículo ya tiene productos, baja a
+  // ellos; si todavía no, el botón dice lo mismo y baja a las fuentes
+  // mientras tanto. En la web el botón no existe.
+  // Los partials tienen varios estilos: envoltura .pf-recs-products,
+  // grid .pf-recs-grid, y antiguos con .products-grid/.productos-grid.
   function productsEl() {
-    const recs = document.querySelector(".pf-recs-products") || document.querySelector(".pf-recs-grid");
+    const recs = document.querySelector(
+      "#pf-sources .pf-recs-products, #pf-sources .pf-recs-grid, " +
+      "#pf-sources .products-grid, #pf-sources .productos-grid, " +
+      "#pf-sources .pf-products-grid"
+    );
     if (recs) return recs;
-    const link = document.querySelector('#pf-sources a[href*="amzn.to"], #pf-sources a[href*="amazon.com/dp"], #pf-sources a[href*="link.amazon"]');
+    const link = document.querySelector(
+      '#pf-sources a[href*="amzn.to"], #pf-sources a[href*="amazon."], ' +
+      '#pf-sources a[href*="link.amazon"]'
+    );
     if (!link) return null;
     return link.closest('[class*="grid"]') || link;
   }
 
-  function scrollToProducts() {
-    const el = productsEl();
+  function sourcesEl() {
+    return document.querySelector(
+      "#pf-sources .pf-recs-sources, #pf-sources .sources-section, " +
+      "#pf-sources .pf-recs-source-list"
+    ) || document.getElementById("pf-sources");
+  }
+
+  function scrollToProductsOrSources() {
+    const el = productsEl() || sourcesEl() ||
+      document.getElementById("pf-article-nav-bottom") || document.body;
     if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
-  function watchProducts() {
+  function showProductsButton() {
     const btn = document.getElementById("pf-article-nav-products-btn");
     if (!btn) return;
     // Solo en la app: en la web el botón no existe.
     if (!isStandalone) { btn.remove(); return; }
-    const reveal = function () {
-      if (productsEl()) {
-        btn.style.display = "inline-flex";
-        return true;
-      }
-      return false;
-    };
-    if (reveal()) return;
-    const target = document.getElementById("pf-sources") || document.body;
-    if ("MutationObserver" in window) {
-      const obs = new MutationObserver(function () {
-        if (reveal()) obs.disconnect();
-      });
-      obs.observe(target, { childList: true, subtree: true });
-    }
+    btn.style.display = "inline-flex";
   }
 
   // ── Inject BOTTOM ─────────────────────────────────────────────────────────

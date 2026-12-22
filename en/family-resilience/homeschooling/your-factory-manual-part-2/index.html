@@ -498,7 +498,7 @@
       const sourcesPath = isES ? `${path}recursos/` : `${path}sources/`;
       loadHTML(sourcesPath, "pf-sources");
       const navScript = document.createElement("script");
-      navScript.src = `${base}/partials/article-nav/index.js`;
+      navScript.src = `${base}/partials/article-nav/index.js?v=21`;
       navScript.dataset.categoryUrl = `${base}${isES ? "/es/resistencia-familiar/educacion-en-casa/" : "/en/family-resilience/homeschooling/"}`;
       document.body.appendChild(navScript);
     })();

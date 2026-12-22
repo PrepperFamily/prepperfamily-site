@@ -1,9 +1,10 @@
-// PrepperFamily.org — Service Worker v42 (PWA)
-// Estrategia: las páginas se intentan en red primero y se guardan al
-// visitarlas (biblioteca offline); los archivos del sitio se sirven
-// desde la caché cuando ya están guardados. Sin conexión y sin copia
-// guardada, se muestra /offline.html.
-const CACHE = 'prepperfamily-v86';
+// PrepperFamily.org — Service Worker v87 (PWA)
+// Estrategia: páginas, partials (header/footer/apoyo), JS, CSS y JSON
+// van red primero (con copia en caché para sin conexión), así la app
+// instalada ve los cambios al abrir sin esperar al ciclo de
+// actualización del SW. Imágenes y fuentes: caché primero.
+// Sin conexión y sin copia guardada, se muestra /offline.html.
+const CACHE = 'prepperfamily-v87';
 const CORE = [
   '/',
  '/es/', '/en/',
@@ -25,7 +26,11 @@ const CORE = [
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE)
-      .then(cache => cache.addAll(CORE))
+      // cache:'reload' salta la caché HTTP (GitHub Pages sirve
+      // max-age=600): el precache nunca guarda una copia vieja.
+      .then(cache => cache.addAll(
+        CORE.map(u => new Request(u, { cache: 'reload' }))
+      ))
       .then(() => self.skipWaiting())
   );
 });
@@ -40,6 +45,22 @@ self.addEventListener('activate', event => {
   );
 });
 
+// Red primero con respaldo en caché. Solo se guardan respuestas
+// buenas (res.ok): una página de error guardada se seguiría
+// sirviendo sin conexión aunque ya funcionara.
+function networkFirst(req, fallbackUrl) {
+  return fetch(req).then(res => {
+    if (res && res.ok) {
+      const copy = res.clone();
+      caches.open(CACHE).then(cache => cache.put(req, copy));
+    }
+    return res;
+  }).catch(() =>
+    caches.match(req).then(cached =>
+      cached || (fallbackUrl ? caches.match(fallbackUrl) : Response.error()))
+  );
+}
+
 self.addEventListener('fetch', event => {
   const req = event.request;
   if (req.method !== 'GET') return;
@@ -47,25 +68,21 @@ self.addEventListener('fetch', event => {
   if (url.origin !== self.location.origin) return;
 
   // Navegación (páginas): red primero, luego caché, luego offline.
-  // Solo se guardan las páginas que cargaron bien (res.ok): una página
-  // de error guardada se seguiría sirviendo sin conexión aunque la
-  // página ya funcionara. Los archivos ya tenían este mismo filtro.
   if (req.mode === 'navigate') {
-    event.respondWith(
-      fetch(req).then(res => {
-        if (res && res.ok) {
-          const copy = res.clone();
-          caches.open(CACHE).then(cache => cache.put(req, copy));
-        }
-        return res;
-      }).catch(() =>
-        caches.match(req).then(cached => cached || caches.match('/offline.html'))
-      )
-    );
+    event.respondWith(networkFirst(req, '/offline.html'));
     return;
   }
 
-  // Archivos del sitio (CSS, imágenes, JSON): caché primero.
+  // Partials y código/datos que cambian seguido: red primero.
+  // Antes iban caché primero y la app instalada seguía mostrando
+  // el pie/apoyo viejo aunque la web ya tuviera el nuevo.
+  if (url.pathname.startsWith('/partials/') ||
+      /\.(?:js|css|json|webmanifest)$/.test(url.pathname)) {
+    event.respondWith(networkFirst(req));
+    return;
+  }
+
+  // Resto (imágenes, fuentes, iconos): caché primero.
   event.respondWith(
     caches.match(req).then(cached => {
       if (cached) return cached;

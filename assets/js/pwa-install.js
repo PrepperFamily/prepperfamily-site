@@ -15,6 +15,31 @@
 // El pie de página se carga por JS después de la página, así que un
 // MutationObserver revela los botones que llegan tarde.
 (function () {
+  // ── Actualización automática de la app ───────────────────────────────
+  // Al abrir (y al volver a primer plano) se pide revisar si hay un
+  // Service Worker nuevo; cuando el nuevo toma el control, la página
+  // se recarga una sola vez para mostrar ya la versión nueva, sin que
+  // el usuario borre datos ni reinstale. La primera instalación (sin
+  // controlador previo) no recarga.
+  if ('serviceWorker' in navigator) {
+    var hadController = !!navigator.serviceWorker.controller;
+    var reloadingForUpdate = false;
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      if (!hadController || reloadingForUpdate) return;
+      reloadingForUpdate = true;
+      window.location.reload();
+    });
+    var checkForUpdate = function () {
+      navigator.serviceWorker.getRegistration()
+        .then(function (reg) { if (reg) return reg.update(); })
+        .catch(function () {});
+    };
+    checkForUpdate();
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'visible') checkForUpdate();
+    });
+  }
+
   var deferredPrompt = null;
   var isStandalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 

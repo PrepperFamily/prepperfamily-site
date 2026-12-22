@@ -491,12 +491,14 @@
       letter-spacing: 0.005em;
     }
 
-    /* SITEMAP */
+    /* SITEMAP — en la línea del menú principal: crema, verde bosque y dorado */
     #pf-sitemap {
-      background: linear-gradient(135deg, #1f2a38 0%, #2c3a4d 100%);
-      color: #e5e7eb;
-      padding: 24px 20px;
-      border-radius: 20px;
+      background: linear-gradient(160deg, #fdfaf4 0%, #f6eeda 100%);
+      color: #2a2420;
+      padding: 28px 24px 22px;
+      border: 1px solid #e3d7bd;
+      border-radius: 24px;
+      box-shadow: 0 16px 40px rgba(58, 44, 14, 0.10);
       max-width: 800px;
       margin: 20px auto 0;
       font-family: var(--pf-font-ui);
@@ -509,10 +511,22 @@
     #pf-sitemap h3 {
       font-family: var(--pf-font-display);
       font-size: var(--pf-fs-lg);
-      margin-bottom: 16px;
-      font-weight: 700;
+      color: #1c4028;
+      text-align: center;
+      margin: 0 0 20px;
+      font-weight: 600;
       letter-spacing: -0.012em;
       line-height: 1.25;
+    }
+
+    #pf-sitemap h3::after {
+      content: "";
+      display: block;
+      width: 64px;
+      height: 3px;
+      margin: 10px auto 0;
+      border-radius: 3px;
+      background: linear-gradient(90deg, #cfa435, #8a6006);
     }
 
     #pf-sitemap ul {
@@ -521,55 +535,119 @@
       margin: 0;
     }
 
-    #pf-sitemap li {
-      margin-bottom: 14px;
+    #pf-sitemap > ul {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(215px, 100%), 1fr));
+      gap: 14px;
     }
 
     #pf-sitemap > ul > li {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(227, 215, 189, 0.9);
+      border-radius: 18px;
+      padding: 16px 16px 12px;
       font-weight: 700;
       font-size: var(--pf-fs-base);
       letter-spacing: 0.002em;
       line-height: 1.4;
     }
 
+    /* Pilares como píldoras doradas, igual que en el menú principal */
+    #pf-sitemap > ul > li > a {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(207, 164, 53, 0.16);
+      color: #8a6006;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-weight: 700;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    #pf-sitemap > ul > li > a:hover,
+    #pf-sitemap > ul > li > a:focus-visible {
+      background: rgba(207, 164, 53, 0.30);
+      color: #6d4c05;
+    }
+
+    /* Tienda: píldora verde bosque, como botón de la casa */
+    #pf-sitemap > ul > li:last-child {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #2f5d3a 0%, #1c4028 100%);
+      border-color: rgba(28, 64, 40, 0.4);
+      padding: 16px;
+    }
+
+    #pf-sitemap > ul > li:last-child > a {
+      background: transparent;
+      color: #f0d493;
+      font-size: var(--pf-fs-md);
+      padding: 4px 10px;
+    }
+
+    #pf-sitemap > ul > li:last-child > a:hover,
+    #pf-sitemap > ul > li:last-child > a:focus-visible {
+      background: rgba(240, 212, 147, 0.16);
+      color: #f7e3ae;
+    }
+
     #pf-sitemap ul ul {
-      margin-top: 8px;
-      padding-left: 18px;
-      border-left: 1px dashed rgba(255,255,255,0.2);
+      margin-top: 12px;
     }
 
     #pf-sitemap ul ul li {
       font-weight: 400;
       font-size: var(--pf-fs-sm);
       letter-spacing: 0.004em;
-      line-height: 1.55;
-      margin-bottom: 8px;
+      line-height: 1.5;
+      margin-bottom: 2px;
+    }
+
+    #pf-sitemap ul ul a {
+      display: block;
+      color: #3d362e;
+      border-radius: 10px;
+      padding: 6px 8px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    #pf-sitemap ul ul a::before {
+      content: "A A0";
+      color: #cfa435;
+      font-weight: 700;
+    }
+
+    #pf-sitemap ul ul a:hover,
+    #pf-sitemap ul ul a:focus-visible {
+      background: rgba(207, 164, 53, 0.14);
+      color: #8a6006;
     }
 
     #pf-sitemap a {
-      color: #e5e7eb;
       text-decoration: none;
-      transition: opacity 0.2s ease;
     }
 
-    #pf-sitemap a:hover {
-      opacity: 0.7;
+    #pf-sitemap a:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(138, 96, 6, 0.28);
     }
 
     #pf-sitemap .pf-footer-bottom {
       margin-top: 24px;
       padding-top: 16px;
-      border-top: 1px solid rgba(255,255,255,0.15);
+      border-top: 1px solid rgba(207, 164, 53, 0.45);
       text-align: center;
       font-size: var(--pf-fs-xs);
       font-weight: 400;
       letter-spacing: 0.01em;
       line-height: 1.65;
-      color: #cbd5e1;
+      color: #6b5f4c;
     }
 
     #pf-sitemap .pf-footer-bottom strong {
-      color: #ffffff;
+      color: #1c4028;
       font-weight: 700;
       letter-spacing: 0.005em;
     }
@@ -681,8 +759,26 @@
         font-size: 1.06rem;
       }
 
+      #pf-sitemap {
+        padding: 22px 14px 18px;
+        border-radius: 20px;
+      }
+
       #pf-sitemap h3 {
-        font-size: 1.22rem;
+        font-size: 1.3rem;
+        margin-bottom: 16px;
+      }
+
+      #pf-sitemap > ul {
+        gap: 10px;
+      }
+
+      #pf-sitemap > ul > li {
+        padding: 14px 14px 10px;
+      }
+
+      #pf-sitemap ul ul a {
+        padding: 8px;
       }
     }
   </style>

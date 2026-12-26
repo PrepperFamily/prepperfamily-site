@@ -10,6 +10,8 @@ Revisa, sin salir del repositorio (sin internet):
 4. Que cada dirección del mapa del sitio (sitemap.xml) exista.
 5. Que la versión en el otro idioma de cada página (el enlace
    hreflang del <head>, el que usa el botón de idioma) exista.
+6. Que cada página tenga vista previa al compartir (og:image y
+   twitter:card), para que el enlace salga con imagen en redes.
 
 No publica nada ni cambia nada: solo avisa si algo falla.
 """
@@ -39,6 +41,8 @@ class Enlaces(HTMLParser):
         self.titulo = ""
         self.descripcion = ""
         self.es_redireccion = False
+        self.og_image = ""
+        self.twitter_card = ""
         self._en_titulo = False
 
     def handle_starttag(self, tag, attrs):
@@ -57,6 +61,10 @@ class Enlaces(HTMLParser):
                     self.enlaces.append(("srcset", url))
         if tag == "meta" and a.get("name") == "description":
             self.descripcion = a.get("content", "").strip()
+        if tag == "meta" and a.get("property") == "og:image":
+            self.og_image = a.get("content", "").strip()
+        if tag == "meta" and a.get("name") == "twitter:card":
+            self.twitter_card = a.get("content", "").strip()
         if tag == "meta" and a.get("http-equiv", "").lower() == "refresh":
             self.es_redireccion = True
             contenido = a.get("content", "")
@@ -129,6 +137,11 @@ def revisar_archivo(archivo):
         if not parser.descripcion and os.path.basename(archivo) not in (
                 "404.html", "offline.html"):
             problema(archivo, "la página no tiene descripción")
+        if os.path.basename(archivo) not in ("404.html", "offline.html"):
+            if not parser.og_image:
+                problema(archivo, "sin vista previa al compartir (og:image)")
+            if not parser.twitter_card:
+                problema(archivo, "sin tarjeta de Twitter (twitter:card)")
 
     n_enlaces = 0
     for tipo, url in parser.enlaces:

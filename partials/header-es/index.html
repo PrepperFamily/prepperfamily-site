@@ -310,10 +310,14 @@
   }
 }
 
+@media (max-width:640px){
+  .tip-button .tip-stripe{ display:none; }
+}
+
 /* En pantallas muy pequeñas, el botón de donar muestra solo el icono */
 @media (max-width:420px){
   .tip-button{ padding:.45rem; gap:0; }
-  .tip-button .donate-text{
+  .tip-button .tip-text{
     position:absolute;
     width:1px;
     height:1px;
@@ -334,14 +338,14 @@
 
   <div class="header-right">
 
-    <a href="https://donate.stripe.com/fZudR93cKcU1cGwgC5d7q01" class="tip-button" target="_blank" rel="noopener noreferrer" aria-label="Apoya a PrepperFamily (se abre en una nueva pestaña)">
+    <a href="https://donate.stripe.com/fZudR93cKcU1cGwgC5d7q01" class="tip-button" target="_blank" rel="noopener noreferrer" aria-label="Donar a PrepperFamily con Stripe (se abre en una nueva pestaña)">
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
         <rect x="2.5" y="5" width="19" height="14" rx="2.5" stroke="currentColor" stroke-width="1.6"/>
         <path d="M2.5 9.5h19" stroke="currentColor" stroke-width="2.4"/>
         <rect x="5.5" y="13" width="4" height="3" rx=".7" fill="currentColor"/>
         <path d="M13 15.5h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
       </svg>
-      <span class="tip-text">Sembrar</span>
+      <span class="tip-text">Donar <span class="tip-stripe">· Stripe</span></span>
     </a>
 
     <a href="/" class="language-switcher" aria-label="Switch to English">

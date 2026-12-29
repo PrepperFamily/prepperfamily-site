@@ -4,7 +4,7 @@
 // instalada ve los cambios al abrir sin esperar al ciclo de
 // actualización del SW. Imágenes y fuentes: caché primero.
 // Sin conexión y sin copia guardada, se muestra /offline.html.
-const CACHE = 'prepperfamily-v98';
+const CACHE = 'prepperfamily-v99';
 const CORE = [
   '/',
  '/es/', '/en/',

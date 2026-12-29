@@ -267,37 +267,4 @@
 })();
 </script>
 
-<style>
-  /* Flechita que invita a bajar (solo páginas de categoría) */
-  .pf-scroll-hint{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:9400;width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(201,168,76,.75);background:rgba(39,72,40,.92);color:#F0D68C;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .5s ease;box-shadow:0 4px 16px rgba(39,72,40,.35)}
-  body.pf-app-menu-on .pf-scroll-hint{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
-  .pf-scroll-hint.is-on{opacity:1;pointer-events:auto;animation:pf-hint-pulse 1.6s ease-in-out infinite}
-  .pf-scroll-hint svg{width:22px;height:22px;display:block}
-  @keyframes pf-hint-pulse{0%,100%{transform:translateX(-50%) translateY(0);box-shadow:0 4px 16px rgba(39,72,40,.35),0 0 0 0 rgba(201,168,76,.55)}50%{transform:translateX(-50%) translateY(5px);box-shadow:0 6px 20px rgba(39,72,40,.4),0 0 0 10px rgba(201,168,76,0)}}
-  @media (prefers-reduced-motion:reduce){.pf-scroll-hint.is-on{animation:none}.pf-scroll-hint{transition:none}}
-</style>
-<script>
-(function(){
-  var parts=location.pathname.split('/').filter(Boolean);
-  if(parts.length!==3||(parts[0]!=='es'&&parts[0]!=='en'))return;
-  if(document.querySelector('.pf-scroll-hint'))return;
-  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function init(){
-    if(window.scrollY>80)return;
-    if(document.documentElement.scrollHeight<=window.innerHeight+120)return;
-    var b=document.createElement('button');
-    b.type='button';b.className='pf-scroll-hint';
-    b.setAttribute('aria-label',parts[0]==='es'?'Bajar para ver más':'Scroll down to see more');
-    b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>';
-    document.body.appendChild(b);
-    requestAnimationFrame(function(){b.classList.add('is-on');});
-    function hide(){b.classList.remove('is-on');setTimeout(function(){b.remove();},550);window.removeEventListener('scroll',onScroll);}
-    function onScroll(){if(window.scrollY>80)hide();}
-    window.addEventListener('scroll',onScroll,{passive:true});
-    b.addEventListener('click',function(){hide();window.scrollBy({top:Math.round(window.innerHeight*0.85),behavior:reduced?'auto':'smooth'});});
-  }
-  if(document.readyState==='complete')setTimeout(init,700);
-  else window.addEventListener('load',function(){setTimeout(init,700);});
-})();
-</script>
 </nav>

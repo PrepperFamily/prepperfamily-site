@@ -157,6 +157,47 @@
     opacity: 1;
   }
 
+
+  /* Brillo dorado de bienvenida (Jesús 2026-12-28): al abrir la
+     categoría, un barrido suave recorre la pestaña activa con un
+     leve resplandor dorado; 2 pasadas y se detiene. Al navegar a
+     otra categoría la página recarga y la animación se reactiva. */
+  #pf-sub .sub-tab.is-active,
+  #pf-sub .sub-tab[aria-current="page"] {
+    overflow: hidden;
+    animation: pf-tab-glow 1.25s ease-in-out 2;
+  }
+
+  #pf-sub .sub-tab.is-active::before,
+  #pf-sub .sub-tab[aria-current="page"]::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(105deg, transparent 30%, rgba(201,168,76,0) 42%, rgba(240,214,140,.5) 50%, rgba(201,168,76,0) 58%, transparent 70%);
+    transform: translateX(-110%);
+    animation: pf-tab-shine 1.25s ease-in-out .15s 2;
+  }
+
+  @keyframes pf-tab-shine {
+    0% { transform: translateX(-110%); }
+    100% { transform: translateX(110%); }
+  }
+
+  @keyframes pf-tab-glow {
+    0%, 100% { box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 0 0 1px rgba(139,105,20,0.18); }
+    50% { box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 0 0 2px rgba(201,168,76,0.55), 0 2px 10px rgba(201,168,76,0.35); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #pf-sub .sub-tab.is-active,
+    #pf-sub .sub-tab[aria-current="page"],
+    #pf-sub .sub-tab.is-active::before,
+    #pf-sub .sub-tab[aria-current="page"]::before {
+      animation: none;
+    }
+  }
+
   @media (min-width: 769px) {
     #pf-sub .sub-strip-wrap::after {
       content: '';

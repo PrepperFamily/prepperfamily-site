@@ -112,6 +112,22 @@
 .nav a.nav-pillar::after{ display:none; }
 .nav a.nav-pillar:hover{ background:rgba(207,164,53,.22); }
 
+/* Brillo dorado de bienvenida (Jesús 2026-12-28): al abrir la página
+   un barrido suave recorre las pastillas de los pilares, en cascada,
+   2 pasadas y se detiene; al navegar a otra categoría se reactiva. */
+.nav a.nav-pillar{ position:relative; overflow:hidden; }
+.nav a.nav-pillar::before{
+  content:''; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(105deg, transparent 30%, rgba(207,164,53,0) 42%, rgba(240,214,140,.55) 50%, rgba(207,164,53,0) 58%, transparent 70%);
+  transform:translateX(-110%);
+  animation:pf-pillar-shine 1.25s ease-in-out 2;
+}
+.nav a.nav-pillar:nth-of-type(3)::before{ animation-delay:.12s; }
+.nav a.nav-pillar:nth-of-type(4)::before{ animation-delay:.24s; }
+@keyframes pf-pillar-shine{ 0%{transform:translateX(-110%);} 100%{transform:translateX(110%);} }
+@media (prefers-reduced-motion: reduce){ .nav a.nav-pillar::before{ animation:none; } }
+
+
 /* --- ICONOS del menú (camisa de Tienda, personas de Comunidad) --- */
 .nav a svg{
   width:17px;

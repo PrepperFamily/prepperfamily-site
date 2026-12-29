@@ -426,7 +426,17 @@
       '.pf-pillars { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 14px 0 4px; }',
       '.pf-pillars::-webkit-scrollbar { display: none; }',
       '.pf-pillars a { flex: 0 0 auto; min-height: 44px; display: inline-flex; align-items: center; padding: .5rem .9rem; border-radius: 999px; border: 1.5px solid rgba(39,72,40,.35); background: #fff; color: #274828; font-weight: 700; font-size: .8rem; text-decoration: none; }',
-      '.pf-pillars a.is-active { background: #274828; border-color: #274828; color: #FBF6EC; }'
+      '.pf-pillars a.is-active { background: #274828; border-color: #274828; color: #FBF6EC; }',
+      // Brillo dorado de bienvenida (Jesús 2026-12-28): al abrir la
+      // categoría, un barrido suave recorre la pastilla activa y un
+      // resplandor dorado pulsa en el borde; 2 pasadas y se detiene.
+      // Al navegar a otra categoría la página recarga y se reactiva.
+      '.pf-pillars a { position: relative; overflow: hidden; }',
+      '.pf-pillars a.is-active { animation: pf-pillar-glow 1.25s ease-in-out 2; }',
+      '.pf-pillars a.is-active::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, transparent 30%, rgba(201,168,76,.0) 42%, rgba(240,214,140,.55) 50%, rgba(201,168,76,.0) 58%, transparent 70%); transform: translateX(-110%); animation: pf-pillar-shine 1.25s ease-in-out 2; }',
+      '@keyframes pf-pillar-shine { 0% { transform: translateX(-110%); } 100% { transform: translateX(110%); } }',
+      '@keyframes pf-pillar-glow { 0%, 100% { box-shadow: 0 0 0 0 rgba(201,168,76,0); } 50% { box-shadow: 0 0 0 3px rgba(201,168,76,.45), 0 2px 10px rgba(201,168,76,.35); } }',
+      '@media (prefers-reduced-motion: reduce) { .pf-pillars a.is-active, .pf-pillars a.is-active::after { animation: none; } }'
     ]);
     var row = document.createElement('nav');
     row.className = 'pf-pillars';

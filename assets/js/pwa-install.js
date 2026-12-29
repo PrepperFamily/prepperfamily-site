@@ -841,3 +841,78 @@
   if (document.readyState === 'complete') setTimeout(init, 700);
   else window.addEventListener('load', function () { setTimeout(init, 700); });
 })();
+
+// ── Progreso de lectura (Guardados) ───────────────────────────────────
+// En artículos (pf-article-nav-top presente) registra el avance máximo
+// de scroll 0–100% en localStorage pf-progreso-v1, asociado a la URL
+// limpia del artículo. Guardados lo muestra como «37% leído» e invita
+// a completar. Con ?pf-continuar=1 restaura la posición guardada.
+(function () {
+  if (!document.getElementById('pf-article-nav-top')) return;
+  var KEY = 'pf-progreso-v1';
+  var url = window.location.href.split('#')[0].split('?')[0];
+  var isSpanish = window.location.pathname.indexOf('/es/') !== -1;
+
+  function readMap() {
+    try {
+      var map = JSON.parse(localStorage.getItem(KEY) || '{}');
+      return (map && typeof map === 'object') ? map : {};
+    } catch (_) { return {}; }
+  }
+  function maxScroll() {
+    return Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+  }
+  function currentPct() {
+    var max = maxScroll();
+    if (max <= 0) return 100;
+    var pct = Math.round((window.scrollY / max) * 100);
+    if (pct >= 95) pct = 100;
+    return Math.max(0, Math.min(100, pct));
+  }
+
+  var stored = readMap()[url];
+  var best = stored && typeof stored.p === 'number' ? stored.p : 0;
+
+  // Restaurar posición al venir de Guardados («Seguir leyendo»)
+  if (/[?&]pf-continuar=1/.test(window.location.search) && best > 0 && best < 100) {
+    var restore = function () {
+      window.scrollTo(0, Math.round(maxScroll() * best / 100));
+      var toast = document.createElement('div');
+      toast.textContent = isSpanish ? 'Seguimos donde ibas · ' + best + '% leído'
+                                    : 'Picking up where you left off · ' + best + '% read';
+      toast.setAttribute('role', 'status');
+      toast.style.cssText = 'position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));' +
+        'transform:translateX(-50%);z-index:9500;background:rgba(30,58,36,.95);color:#F0D68C;' +
+        'border:1px solid rgba(201,168,76,.8);border-radius:999px;padding:.55rem 1.1rem;' +
+        'font:600 .95rem Georgia,serif;box-shadow:0 6px 20px rgba(0,0,0,.3);opacity:0;transition:opacity .4s ease';
+      document.body.appendChild(toast);
+      requestAnimationFrame(function () { toast.style.opacity = '1'; });
+      setTimeout(function () {
+        toast.style.opacity = '0';
+        setTimeout(function () { toast.remove(); }, 450);
+      }, 3200);
+    };
+    if (document.readyState === 'complete') setTimeout(restore, 350);
+    else window.addEventListener('load', function () { setTimeout(restore, 350); });
+  }
+
+  var ticking = false;
+  function save() {
+    ticking = false;
+    var pct = currentPct();
+    if (pct <= best) return;
+    best = pct;
+    var map = readMap();
+    map[url] = { p: best, d: Date.now() };
+    try { localStorage.setItem(KEY, JSON.stringify(map)); } catch (_) {}
+  }
+  window.addEventListener('scroll', function () {
+    if (ticking) return;
+    ticking = true;
+    setTimeout(save, 250);
+  }, { passive: true });
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden') save();
+  });
+  window.addEventListener('pagehide', save);
+})();

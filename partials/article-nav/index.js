@@ -407,7 +407,10 @@
       list.splice(at, 1);
       nowSaved = false;
     } else {
-      list.unshift({ u: url, t: cleanTitle(), l: isSpanish ? "es" : "en", d: Date.now() });
+      const og = document.querySelector('meta[property="og:image"]');
+      const entry = { u: url, t: cleanTitle(), l: isSpanish ? "es" : "en", d: Date.now() };
+      if (og && og.content) entry.img = og.content;
+      list.unshift(entry);
       nowSaved = true;
     }
     try { localStorage.setItem(SAVED_KEY, JSON.stringify(list)); } catch (_) {}

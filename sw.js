@@ -1,10 +1,10 @@
-// PrepperFamily.org — Service Worker v97 (PWA)
+// PrepperFamily.org — Service Worker v98 (PWA)
 // Estrategia: páginas, partials (header/footer/apoyo), JS, CSS y JSON
 // van red primero (con copia en caché para sin conexión), así la app
 // instalada ve los cambios al abrir sin esperar al ciclo de
 // actualización del SW. Imágenes y fuentes: caché primero.
 // Sin conexión y sin copia guardada, se muestra /offline.html.
-const CACHE = 'prepperfamily-v97';
+const CACHE = 'prepperfamily-v98';
 const CORE = [
   '/',
  '/es/', '/en/',
@@ -19,7 +19,7 @@ const CORE = [
   '/assets/icons/icon-512.png',
   '/assets/search-index-es.json',
   '/assets/search-index-en.json',
-  '/assets/js/pwa-install.js?v=2',
+  '/assets/js/pwa-install.js?v=3',
   '/es/guardados/', '/en/saved/'
 ];
 
@@ -49,7 +49,7 @@ self.addEventListener('activate', event => {
 // buenas (res.ok): una página de error guardada se seguiría
 // sirviendo sin conexión aunque ya funcionara.
 function networkFirst(req, fallbackUrl) {
-  return fetch(req).then(res => {
+  return fetch(req, { cache: 'no-cache' }).then(res => {
     if (res && res.ok) {
       const copy = res.clone();
       caches.open(CACHE).then(cache => cache.put(req, copy));
@@ -86,7 +86,7 @@ self.addEventListener('fetch', event => {
   event.respondWith(
     caches.match(req).then(cached => {
       if (cached) return cached;
-      return fetch(req).then(res => {
+      return fetch(req, { cache: 'no-cache' }).then(res => {
         if (res && res.ok) {
           const copy = res.clone();
           caches.open(CACHE).then(cache => cache.put(req, copy));

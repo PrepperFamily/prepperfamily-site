@@ -396,6 +396,14 @@
           window.location.pathname === base + '/en/material-support/store/') return;
     } catch (_) {}
     var ref = document.referrer || '';
+    // Llegar a Almacena ES desde Almacena EN es la apertura con
+    // redirección de idioma: animación completa aquí.
+    if (window.location.pathname === base + '/es/sustento-material/almacena/' &&
+        ref.indexOf('/en/material-support/store/') !== -1) {
+      try { sessionStorage.setItem('pf-splash-at', String(Date.now())); } catch (_) {}
+      showSplash();
+      return;
+    }
     var internal = ref && ref.indexOf(window.location.origin) === 0;
     try {
       var last = parseInt(sessionStorage.getItem('pf-splash-at') || '0', 10) || 0;

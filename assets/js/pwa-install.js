@@ -364,23 +364,21 @@
     setTimeout(leave, reduceMotion ? 900 : 2900);
   }
 
-  // Cada vez que la app se abre: la apertura llega a Almacena sin
-  // página anterior dentro del sitio; navegar dentro de la app trae
-  // referrer del mismo origen y no la repite. (sessionStorage no sirve:
-  // en Android la sesión sobrevive al cerrar la app.)
+  // Cada vez que la app se abre: la apertura llega sin página anterior
+  // dentro del sitio; navegar dentro de la app trae referrer del mismo
+  // origen y no la repite. La redirección de idioma (Almacena EN -> ES)
+  // sí trae referrer propio, así que se suprime solo la repetición
+  // inmediata con una marca de tiempo de pocos segundos.
   (function initSplash() {
     if (!isStandalone) return;
-    var startPaths = [base + '/en/material-support/store/', base + '/es/sustento-material/almacena/'];
-    if (startPaths.indexOf(window.location.pathname) === -1) return;
     var ref = document.referrer || '';
-    if (ref && ref.indexOf(window.location.origin) === 0) return;
-    // Si el idioma guardado va a redirigir a Almacena en español, la
-    // animación sale ya en la página destino, no dos veces.
+    var internal = ref && ref.indexOf(window.location.origin) === 0;
     try {
-      var sl = localStorage.getItem('pf-lang');
-      if (sl && sl !== (isSpanish ? 'es' : 'en') &&
-          window.location.pathname === base + '/en/material-support/store/') return;
-    } catch (_) {}
+      var last = parseInt(sessionStorage.getItem('pf-splash-at') || '0', 10) || 0;
+      if (internal && Date.now() - last > 6000) return;
+      if (Date.now() - last < 6000) return;
+      sessionStorage.setItem('pf-splash-at', String(Date.now()));
+    } catch (_) { if (internal) return; }
     showSplash();
   })();
 

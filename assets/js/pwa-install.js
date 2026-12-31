@@ -111,19 +111,21 @@
     lastScrollY = y;
   }
 
-  // ── Barra inferior: Guardados · Donar · Explorar ─────────────────────
+  // ── Barra inferior: Guías · Guardados · Sembrar · Explorar ───────────
   // (2026-12-02, Jesús: sin botón de Ajustes en la barra; el idioma
   // vive en el encabezado, como en la web, para que se vea más.)
   function initAppMenu() {
     var savedLabel = isSpanish ? 'Guardados' : 'Saved';
     var donateLabel = isSpanish ? 'Sembrar' : 'Sow';
     var exploreLabel = isSpanish ? 'Explorar' : 'Explore';
+    var guidesLabel = isSpanish ? 'Guías' : 'Guides';
 
     var savedCount = readSaved().length;
     var seenCount = 0;
     try { seenCount = parseInt(localStorage.getItem('pf-guardados-vistos') || '0', 10) || 0; } catch (_) {}
     var newCount = savedCount - seenCount;
 
+    var svgBook = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 6c-1.5-1.3-3.6-2-6-2v14c2.4 0 4.5.7 6 2 1.5-1.3 3.6-2 6-2V4c-2.4 0-4.5.7-6 2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 6v14" stroke="currentColor" stroke-width="1.8"/></svg>';
     var svgBookmark = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 4h10v16l-5-3.6L7 20V4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
     var svgHeart = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21v-8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M12 13c0-3.3-2.7-6-6-6H4v2c0 3.3 2.7 6 6 6h2z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 11c0-3.3 2.7-6 6-6h2v2c0 3.3-2.7 6-6 6h-2z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
 
@@ -148,11 +150,19 @@
     bar.setAttribute('aria-label', isSpanish ? 'Menú de la aplicación' : 'App menu');
     var badge = newCount > 0 ? '<span class="pf-app-menu-count">' + newCount + '</span>' : '';
     bar.innerHTML =
+      '<button type="button" id="pf-menu-guides" class="pf-app-menu-item">' + svgBook + '<span>' + guidesLabel + '</span></button>' +
       '<a class="pf-app-menu-item' + (isSavedPage ? ' is-active' : '') + '" href="' + savedUrl + '">' + svgBookmark + '<span>' + savedLabel + '</span>' + badge + '</a>' +
       '<button type="button" id="pf-menu-donate" class="pf-app-menu-item pf-app-menu-donate">' + svgHeart + '<span>' + donateLabel + '</span></button>' +
       '<button type="button" id="pf-menu-explore" class="pf-app-menu-item">' + svgCompass + '<span>' + exploreLabel + '</span></button>';
     document.body.appendChild(bar);
     document.body.classList.add('pf-app-menu-on');
+    // Guías es el botón principal: animación de apertura y entra en
+    // Almacena (decisión de Jesús 2026-12-30).
+    var guidesBtn = document.getElementById('pf-menu-guides');
+    if (guidesBtn) guidesBtn.addEventListener('click', function () {
+      var storeUrl = base + (isSpanish ? '/es/sustento-material/almacena/' : '/en/material-support/store/');
+      showSplash(function () { window.location.href = storeUrl; });
+    });
   }
 
   // ── Donar: el anuncio solo aparece al tocar Donar ────────────────────
@@ -462,7 +472,6 @@
     if (!btn) return;
     btn.addEventListener('click', function () {
       if (exploreSheet) return;
-      var guides = isSpanish ? '/es/sustento-material/almacena/' : '/en/material-support/store/';
       var shop = isSpanish ? '/es/tienda/' : '/en/shop/';
       var game = isSpanish ? '/es/juegos/' : '/en/games/';
       var community = (isSpanish ? '/es/' : '/') + '#community';
@@ -474,7 +483,6 @@
             '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' +
           '</button>' +
           '<h2>' + (isSpanish ? 'Explorar' : 'Explore') + '</h2>' +
-          '<a class="pf-settings-link" href="' + guides + '"><span>' + (isSpanish ? 'Guías' : 'Guides') + '</span><span>›</span></a>' +
           '<a class="pf-settings-link" href="' + shop + '"><span>' + (isSpanish ? 'Tienda' : 'Shop') + '</span><span>›</span></a>' +
           '<a class="pf-settings-link" href="' + game + '"><span>' + (isSpanish ? 'Juegos' : 'Games') + '</span><span>›</span></a>' +
           '<a class="pf-settings-link" href="' + community + '"><span>' + (isSpanish ? 'Comunidad' : 'Community') + '</span><span>›</span></a>' +

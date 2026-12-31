@@ -384,6 +384,21 @@
     showSplash();
   })();
 
+  // Al cerrar y reabrir, Android suele reanudar la app desde memoria
+  // sin recargar la página: no hay navegación nueva que detectar. La
+  // señal es volver a primer plano tras estar oculta un rato.
+  (function initSplashOnReturn() {
+    if (!isStandalone) return;
+    var hiddenAt = 0;
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'hidden') { hiddenAt = Date.now(); return; }
+      if (document.visibilityState === 'visible' && hiddenAt && Date.now() - hiddenAt > 2500) {
+        hiddenAt = 0;
+        if (!document.getElementById('pf-splash')) showSplash();
+      }
+    });
+  })();
+
   function initSettingsSheet() {
     addStyle('pf-app-settings-styles', [
       '.pf-settings-sheet-backdrop { position: fixed; inset: 0; z-index: 10000; background: rgba(20,30,20,.55); display: flex; align-items: flex-end; justify-content: center; }',

@@ -307,12 +307,8 @@
   // subtítulo, SIN los botones de la web. Dura unos 2.8 s, se puede
   // tocar para saltarla y solo sale una vez por apertura (sessionStorage:
   // navegar dentro de la app no la repite). En la web nunca aparece.
-  (function initSplash() {
-    if (!isStandalone) return;
-    try {
-      if (sessionStorage.getItem('pf-splash-visto')) return;
-      sessionStorage.setItem('pf-splash-visto', '1');
-    } catch (_) {}
+  function showSplash(onDone) {
+    if (!isStandalone) { if (onDone) onDone(); return; }
     var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var lang = isSpanish ? 'es' : 'en';
     try { lang = localStorage.getItem('pf-lang') || lang; } catch (_) {}
@@ -358,10 +354,23 @@
       if (gone) return;
       gone = true;
       splash.classList.add('is-leaving');
-      setTimeout(function () { if (splash.parentNode) splash.parentNode.removeChild(splash); }, 600);
+      setTimeout(function () {
+        if (splash.parentNode) splash.parentNode.removeChild(splash);
+        if (onDone) onDone();
+      }, 600);
     }
     splash.addEventListener('click', leave);
     setTimeout(leave, reduceMotion ? 900 : 2900);
+  }
+
+  // Solo al abrir la app: una vez por apertura.
+  (function initSplash() {
+    if (!isStandalone) return;
+    try {
+      if (sessionStorage.getItem('pf-splash-visto')) return;
+      sessionStorage.setItem('pf-splash-visto', '1');
+    } catch (_) {}
+    showSplash();
   })();
 
   function initSettingsSheet() {
@@ -557,6 +566,14 @@
         searchBtn +
       '</span>';
     document.body.insertBefore(header, document.body.firstChild);
+
+    // Tocar el logo es el reset de la app: sale la animación de
+    // apertura y luego entra a home (decisión de Jesús 2026-12-30).
+    var logoEl = header.querySelector('.pf-app-logo');
+    if (logoEl) logoEl.addEventListener('click', function (e) {
+      e.preventDefault();
+      showSplash(function () { window.location.href = homeUrl; });
+    });
 
     var langBtn = header.querySelector('#pf-app-lang');
     if (langBtn) langBtn.addEventListener('click', function () { switchLanguage(targetLang); });

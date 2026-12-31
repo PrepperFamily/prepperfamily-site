@@ -353,22 +353,32 @@
     function leave() {
       if (gone) return;
       gone = true;
+      if (onDone) { onDone(); return; }
       splash.classList.add('is-leaving');
       setTimeout(function () {
         if (splash.parentNode) splash.parentNode.removeChild(splash);
-        if (onDone) onDone();
       }, 600);
     }
     splash.addEventListener('click', leave);
     setTimeout(leave, reduceMotion ? 900 : 2900);
   }
 
-  // Solo al abrir la app: una vez por apertura.
+  // Cada vez que la app se abre: la apertura llega a Almacena sin
+  // página anterior dentro del sitio; navegar dentro de la app trae
+  // referrer del mismo origen y no la repite. (sessionStorage no sirve:
+  // en Android la sesión sobrevive al cerrar la app.)
   (function initSplash() {
     if (!isStandalone) return;
+    var startPaths = [base + '/en/material-support/store/', base + '/es/sustento-material/almacena/'];
+    if (startPaths.indexOf(window.location.pathname) === -1) return;
+    var ref = document.referrer || '';
+    if (ref && ref.indexOf(window.location.origin) === 0) return;
+    // Si el idioma guardado va a redirigir a Almacena en español, la
+    // animación sale ya en la página destino, no dos veces.
     try {
-      if (sessionStorage.getItem('pf-splash-visto')) return;
-      sessionStorage.setItem('pf-splash-visto', '1');
+      var sl = localStorage.getItem('pf-lang');
+      if (sl && sl !== (isSpanish ? 'es' : 'en') &&
+          window.location.pathname === base + '/en/material-support/store/') return;
     } catch (_) {}
     showSplash();
   })();
@@ -568,11 +578,13 @@
     document.body.insertBefore(header, document.body.firstChild);
 
     // Tocar el logo es el reset de la app: sale la animación de
-    // apertura y luego entra a home (decisión de Jesús 2026-12-30).
+    // apertura y luego entra en Almacena, donde abre siempre, no en
+    // la página home (decisión de Jesús 2026-12-30).
     var logoEl = header.querySelector('.pf-app-logo');
     if (logoEl) logoEl.addEventListener('click', function (e) {
       e.preventDefault();
-      showSplash(function () { window.location.href = homeUrl; });
+      var storeUrl = base + (isSpanish ? '/es/sustento-material/almacena/' : '/en/material-support/store/');
+      showSplash(function () { window.location.href = storeUrl; });
     });
 
     var langBtn = header.querySelector('#pf-app-lang');

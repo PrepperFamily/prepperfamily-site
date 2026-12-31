@@ -1,10 +1,10 @@
-// PrepperFamily.org — Service Worker v102 (PWA)
+// PrepperFamily.org — Service Worker v103 (PWA)
 // Estrategia: páginas, partials (header/footer/apoyo), JS, CSS y JSON
 // van red primero (con copia en caché para sin conexión), así la app
 // instalada ve los cambios al abrir sin esperar al ciclo de
 // actualización del SW. Imágenes y fuentes: caché primero.
 // Sin conexión y sin copia guardada, se muestra /offline.html.
-const CACHE = 'prepperfamily-v102';
+const CACHE = 'prepperfamily-v103';
 const CORE = [
   '/',
  '/es/', '/en/',
@@ -19,7 +19,7 @@ const CORE = [
   '/assets/icons/icon-512.png',
   '/assets/search-index-es.json',
   '/assets/search-index-en.json',
-  '/assets/js/pwa-install.js?v=6',
+  '/assets/js/pwa-install.js?v=7',
   '/es/guardados/', '/en/saved/'
 ];
 

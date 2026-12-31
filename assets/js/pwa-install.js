@@ -300,6 +300,70 @@
     }
   } catch (_) {}
 
+  // ── Pantalla de apertura de la app (splash) ─────────────────────────
+  // Al abrir la app instalada, antes de entrar donde entra siempre
+  // (Almacena), se muestra la animación de la portada: la familia a la
+  // hora dorada, el lema línea por línea con el subrayado dorado y el
+  // subtítulo, SIN los botones de la web. Dura unos 2.8 s, se puede
+  // tocar para saltarla y solo sale una vez por apertura (sessionStorage:
+  // navegar dentro de la app no la repite). En la web nunca aparece.
+  (function initSplash() {
+    if (!isStandalone) return;
+    try {
+      if (sessionStorage.getItem('pf-splash-visto')) return;
+      sessionStorage.setItem('pf-splash-visto', '1');
+    } catch (_) {}
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var lang = isSpanish ? 'es' : 'en';
+    try { lang = localStorage.getItem('pf-lang') || lang; } catch (_) {}
+    var lines = lang === 'es'
+      ? ['Resiste sin miedo.', 'Prepara sin caos.', 'Vive con <span class="pf-splash-gold">propósito.</span>']
+      : ['Resist without fear.', 'Prepare without chaos.', 'Live with <span class="pf-splash-gold">purpose.</span>'];
+    var sub = lang === 'es'
+      ? 'Refugio de sabiduría práctica y espiritual para familias que desean resistir con dignidad y fe en tiempos inciertos.'
+      : 'Refuge of practical and spiritual wisdom for families who wish to resist with dignity and faith in uncertain times.';
+    addStyle('pf-splash-styles', [
+      '#pf-splash{position:fixed;inset:0;z-index:20000;overflow:hidden;background:#0d1a45;isolation:isolate;transition:opacity .55s ease;}',
+      '#pf-splash.is-leaving{opacity:0;pointer-events:none;}',
+      '.pf-splash-bg{position:absolute;inset:-4%;background-image:url(' + base + '/assets/images/home/header.webp);background-size:cover;background-position:center 30%;animation:pfSplashKen 8s ease-in-out infinite alternate;z-index:-3;}',
+      '@keyframes pfSplashKen{from{transform:scale(1);}to{transform:scale(1.09);}}',
+      '.pf-splash-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,26,69,.45) 0%,rgba(13,26,69,.25) 45%,rgba(13,26,69,.82) 100%);z-index:-2;}',
+      '.pf-splash-glow{position:absolute;inset:0;background:radial-gradient(60% 50% at 70% 30%,rgba(248,184,78,.28),rgba(248,184,78,0) 70%);animation:pfSplashBreath 4.5s ease-in-out infinite alternate;z-index:-1;}',
+      '@keyframes pfSplashBreath{from{opacity:.55;}to{opacity:1;}}',
+      '.pf-splash-content{position:absolute;left:0;right:0;bottom:0;padding:0 1.5rem calc(4.5rem + env(safe-area-inset-bottom,0px));color:#fff;}',
+      '.pf-splash-brand{font-family:Montserrat,system-ui,sans-serif;font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.85);margin-bottom:1rem;animation:pfSplashRise .9s ease both .1s;}',
+      '.pf-splash-title{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:clamp(2.6rem,11vw,4.6rem);line-height:1.12;margin:0 0 1.25rem;}',
+      '.pf-splash-line{display:block;animation:pfSplashRise .9s ease both;}',
+      '.pf-splash-line:nth-child(1){animation-delay:.25s;}',
+      '.pf-splash-line:nth-child(2){animation-delay:.55s;}',
+      '.pf-splash-line:nth-child(3){animation-delay:.85s;}',
+      '@keyframes pfSplashRise{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:none;}}',
+      '.pf-splash-gold{position:relative;white-space:nowrap;}',
+      '.pf-splash-gold::after{content:"";position:absolute;left:0;right:0;bottom:.08em;height:.09em;background:#C9A84C;border-radius:2px;transform-origin:left;animation:pfSplashUnderline 1s ease both 1.5s;}',
+      '@keyframes pfSplashUnderline{from{transform:scaleX(0);}to{transform:scaleX(1);}}',
+      '.pf-splash-sub{font-family:Montserrat,system-ui,sans-serif;font-size:1.05rem;line-height:1.55;max-width:620px;color:rgba(255,255,255,.92);margin:0;animation:pfSplashRise 1s ease both 1.35s;}',
+      '@media (prefers-reduced-motion: reduce){.pf-splash-bg,.pf-splash-glow,.pf-splash-brand,.pf-splash-line,.pf-splash-sub,.pf-splash-gold::after{animation:none !important;}}'
+    ]);
+    var splash = document.createElement('div');
+    splash.id = 'pf-splash';
+    splash.setAttribute('aria-hidden', 'true');
+    splash.innerHTML =
+      '<div class="pf-splash-bg"></div><div class="pf-splash-overlay"></div><div class="pf-splash-glow"></div>' +
+      '<div class="pf-splash-content"><p class="pf-splash-brand">PrepperFamily.org</p>' +
+      '<p class="pf-splash-title">' + lines.map(function (l) { return '<span class="pf-splash-line">' + l + '</span>'; }).join('') + '</p>' +
+      '<p class="pf-splash-sub">' + sub + '</p></div>';
+    document.body.appendChild(splash);
+    var gone = false;
+    function leave() {
+      if (gone) return;
+      gone = true;
+      splash.classList.add('is-leaving');
+      setTimeout(function () { if (splash.parentNode) splash.parentNode.removeChild(splash); }, 600);
+    }
+    splash.addEventListener('click', leave);
+    setTimeout(leave, reduceMotion ? 900 : 2900);
+  })();
+
   function initSettingsSheet() {
     addStyle('pf-app-settings-styles', [
       '.pf-settings-sheet-backdrop { position: fixed; inset: 0; z-index: 10000; background: rgba(20,30,20,.55); display: flex; align-items: flex-end; justify-content: center; }',

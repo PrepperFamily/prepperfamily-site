@@ -307,6 +307,7 @@
     var currentLang = isSpanish ? 'es' : 'en';
     if (isStandalone && storedLang && storedLang !== currentLang &&
         window.location.pathname === base + '/en/material-support/store/') {
+      try { sessionStorage.setItem('pf-splash-pending', '1'); } catch (_) {}
       window.location.replace(languageUrl(storedLang));
     }
   } catch (_) {}
@@ -381,6 +382,19 @@
   // inmediata con una marca de tiempo de pocos segundos.
   (function initSplash() {
     if (!isStandalone) return;
+    // Si esta página va a redirigir de idioma, la animación espera a la
+    // página destino: mostrarla aquí la cortaría en menos de un segundo.
+    try {
+      if (sessionStorage.getItem('pf-splash-pending')) {
+        sessionStorage.removeItem('pf-splash-pending');
+        sessionStorage.setItem('pf-splash-at', String(Date.now()));
+        showSplash();
+        return;
+      }
+      var sl2 = localStorage.getItem('pf-lang');
+      if (sl2 && sl2 !== (isSpanish ? 'es' : 'en') &&
+          window.location.pathname === base + '/en/material-support/store/') return;
+    } catch (_) {}
     var ref = document.referrer || '';
     var internal = ref && ref.indexOf(window.location.origin) === 0;
     try {
